@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Vault"><meta name="theme-color" content="#111110">
+<link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="manifest" href="manifest.webmanifest">
+<title>Creative Vault</title><style>:root{--bg:#111110;--panel:#191816;--line:#2d2b27;--text:#ece7dc;--mute:#8f897e;--accent:#b08d57;--danger:#b5655f;--serif:"Iowan Old Style",Palatino,Georgia,serif}
+:root[data-theme=light]{--bg:#f3efe7;--panel:#fbf9f4;--line:#d9d3c6;--text:#22201c;--mute:#716b60}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,system-ui,sans-serif}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h1{font-size:21px}h2{font-size:17px;margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}h3{font-size:15px}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;display:flex;align-items:center;gap:6px}
+header h1{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main{padding:10px 12px 30px;max-width:1100px;margin:auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:17px 0;height:57px;color:var(--mute);text-decoration:none;font:13px var(--serif);letter-spacing:.05em}
+nav a.on{color:var(--accent);box-shadow:inset 0 2px var(--accent)}
+button,.btn{font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:3px;padding:8px 12px;min-height:42px;cursor:pointer;text-decoration:none}
+button.pri{border-color:var(--accent);color:var(--accent)}button.danger{color:var(--danger)}button.on{background:var(--accent);border-color:var(--accent);color:#141310}
+input,textarea,select{font-family:inherit;font-size:16px;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:9px;min-height:42px}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--accent)}
+input[type=color]{padding:3px;width:60px}
+label.f{display:block;margin:10px 0}label.f>span{display:block;color:var(--mute);font-size:12px;margin-bottom:3px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.row.scroll{flex-wrap:nowrap;overflow-x:auto}.row.scroll>*{flex:none}.grow{flex:1;min-width:0}
+.mute{color:var(--mute);font-size:13px}
+.chip{min-height:36px;padding:5px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--gap,3px);align-items:start}
+.masonry{columns:var(--cols,3);column-gap:var(--gap,3px)}.masonry>*{break-inside:avoid;margin-bottom:var(--gap,3px)}.masonry>.wide{column-span:all}
+.tile{position:relative;background:var(--panel);overflow:hidden;cursor:pointer;min-width:0}
+.tile img{display:block;width:100%}.grid .tile>img{aspect-ratio:1!important;object-fit:cover}
+.tile.sel{outline:3px solid var(--accent);outline-offset:-3px}.tile.sel::after{content:"✓";position:absolute;top:4px;right:6px;background:var(--accent);color:#111;border-radius:50%;width:22px;text-align:center}
+.cap{font-size:12px;color:var(--mute);padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list>a,.list>div.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.list img{width:54px;height:54px;object-fit:cover;flex:none}
+.empty{text-align:center;color:var(--mute);padding:36px 16px;font-family:var(--serif)}
+.hero{position:relative;margin:0 auto;width:fit-content;max-width:100%}.hero img{display:block;max-width:100%;max-height:70vh}.hero canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hero.edit canvas{pointer-events:auto;touch-action:none}
+#sheet{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+#sheet>div{background:var(--bg);border-top:1px solid var(--accent);width:100%;max-width:640px;max-height:88vh;overflow:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:30;background:var(--panel);border:1px solid var(--accent);padding:10px 12px;display:flex;gap:10px;align-items:center}
+#toast[hidden],#busy[hidden]{display:none}
+#busy{position:fixed;inset:0;z-index:40;background:#000c;color:#ece7dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center}
+progress{width:100%;max-width:300px;accent-color:var(--accent)}
+#saved{font-size:11px;color:var(--mute)}
+.bar{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);padding:4px 6px;z-index:4}
+#stage{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 55px);bottom:calc(57px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none;background:var(--bg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.el{position:absolute;overflow:hidden}.el img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.el.sel{outline:2px solid var(--accent);overflow:visible;z-index:2147483000!important}
+.el.note{background:var(--panel);border:1px solid var(--line);padding:8px;white-space:pre-wrap}
+.el.heading{font-family:var(--serif);font-size:30px;line-height:1.15;white-space:pre-wrap}
+.el.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--accent);white-space:pre-wrap}
+.el.link{border:1px dashed var(--accent);padding:8px;color:var(--accent);word-break:break-all}
+.el.section{border:1px solid var(--mute);padding:6px 10px;font-family:var(--serif);color:var(--mute)}
+.el.swatch{display:flex;align-items:flex-end;padding:4px;font:11px monospace;text-shadow:0 0 3px #000;color:#fff}
+.hd{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#111;text-align:center;line-height:34px;touch-action:none}
+#tools{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:5px 6px;margin:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:start}.cmp img{width:100%}
+.stage{height:6px;background:var(--line)}.stage i{display:block;height:100%;background:var(--accent)}
+@media(min-width:700px){.grid,.masonry{--cols:5!important}}
+#printarea{display:none}@media print{body{padding:0}body.printing>*{display:none!important}body.printing>#printarea{display:block!important}}
+</style></head>
+<body><div id="app"></div><div id="toast" role="status" hidden></div><div id="busy" hidden></div>
+<script>'use strict';
+/* ---------- utilities ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat(9).filter(x=>x!=null&&x!==false&&x!==0&&x!==''));return e}
+const uid=()=>Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+const now=()=>Date.now();
+const fmt=t=>t?new Date(t).toLocaleDateString():'';
+const size=n=>n>1e9?(n/1e9).toFixed(2)+' GB':n>1e6?(n/1e6).toFixed(1)+' MB':Math.ceil((n||0)/1e3)+' KB';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const debounce=(f,ms=250)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+const safeURL=u=>{u=String(u||'').trim();if(!u)return'';if(/^(https?:|mailto:)/i.test(u))return u;return /^[\w-]+(\.[\w-]+)+/.test(u)?'https://'+u:''};
+const fname=s=>(String(s||'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim().slice(0,60)||'creative-vault');
+const extOf=t=>((t||'').split('/')[1]||'bin').replace('jpeg','jpg').replace('+xml','');
+
+/* ---------- database ---------- */
+const DATA=['images','tags','categories','collections','boards','elements','research','artists','ideas','projects','notes','palettes','searches'];
+const STORES=[...DATA,'blobs','thumbs','settings'];
+const S={};let db,cfg;
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('creative-vault',1);
+ /* schema version 1. Future upgrades must only add stores or fields, never drop them. */
+ r.onupgradeneeded=()=>{const d=r.result;for(const s of STORES)if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})};
+ r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();location.reload()};ok()};r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Close other Creative Vault tabs and reopen.'))})}
+function tx(stores,mode,fn){return new Promise((ok,no)=>{let out;const t=db.transaction(stores,mode);t.oncomplete=()=>ok(out&&out.result);t.onerror=t.onabort=()=>no(t.error||Error('Database write was aborted'));try{out=fn(t)}catch(e){t.abort();no(e)}})}
+const dbGet=(s,id)=>tx(s,'readonly',t=>t.objectStore(s).get(id));
+const dbAll=s=>tx(s,'readonly',t=>t.objectStore(s).getAll());
+let pending=0;
+function mark(){const e=$('#saved');if(e)e.textContent=pending?'Saving…':'Saved'}
+function fail(e){console.error(e);const q=e&&e.name==='QuotaExceededError';toast(q?'Storage is full. The last change was not saved. Export a backup, then free some space.':'Problem: '+(e&&e.message||e),null,null,9000)}
+async function write(stores,fn){pending++;mark();try{return await tx(stores,'readwrite',fn)}catch(e){fail(e);throw e}finally{pending--;mark()}}
+function put(s,r){r.updatedAt=now();r.createdAt||=r.updatedAt;S[s].set(r.id,r);return write(s,t=>t.objectStore(s).put(r))}
+function del(s,id){S[s].delete(id);return write(s,t=>t.objectStore(s).delete(id))}
+const all=s=>[...S[s].values()];
+const live=s=>all(s).filter(x=>!x.trashed&&!x.archived);
+const get=(s,id)=>S[s].get(id);
+/* records (not files) are held in memory; files are read only when shown */
+async function loadAll(){for(const s of DATA)S[s]=new Map((await dbAll(s)).map(r=>[r.id,r]))}
+
+/* ---------- settings ---------- */
+const CATS='Tattoo Art,Fine Art,Photography,Sculpture,Architecture,Anatomy,Portraits,Figures,Animals,Nature,Flowers,Religious Imagery,Mythology,Folklore,Horror,Fashion,Historical References,Objects and Props,Textures,Composition,Lighting,Color,Techniques,Personal Artwork,Miscellaneous'.split(',');
+const TAGS='Black and Grey,Realism,Illustrative,Victorian,Gothic,Baroque,Renaissance,Chiaroscuro,Dramatic Lighting,Drapery,Ornamental,Anatomical,Religious Symbolism,Pinup,Dark Fantasy,Weathered Stone,Classical Sculpture'.split(',');
+const HOME={quick:'Quick actions',continue:'Continue creating',recent:'Recently added',daily:'Daily inspiration',tags:'Recently used tags',favorites:'Favorites',viewed:'Recently viewed'};
+const DEF={id:'main',theme:'dark',accent:'#b08d57',cols:3,layout:'grid',boardType:'free',thumb:480,sort:'added',ai:false,aiKey:'',aiModel:'claude-sonnet-5-6',home:Object.keys(HOME).map(k=>[k,true]),stages:['Idea','Research','Reference Collection','Sketching','Development','Final Artwork','Completed'],custom:{},lastBackup:0,seeded:false,onboarded:false};
+function saveCfg(){applyCfg();return write('settings',t=>t.objectStore('settings').put(cfg))}
+function applyCfg(){const r=document.documentElement;r.dataset.theme=cfg.theme;r.style.setProperty('--accent',cfg.accent)}
+
+/* ---------- ui primitives ---------- */
+let toastT;
+function toast(msg,label,fn,ms=4000){const t=$('#toast');t.replaceChildren(h('span',{class:'grow'},msg),label?h('button',{onclick:()=>{t.hidden=true;fn()}},label):'');t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,label?8000:ms)}
+function closeSheet(){$('#sheet')?.dispatchEvent(new Event('dismiss'))}
+function sheet(title,...body){closeSheet();const s=h('div',{id:'sheet',role:'dialog',onclick:e=>{if(e.target===s)done()}});let open=true;const done=()=>{if(!open)return;open=false;s.remove();s.onclose2?.()};
+ s.append(h('div',null,h('div',{class:'row'},h('h1',{class:'grow'},title),h('button',{onclick:done,'aria-label':'Close'},'✕')),...body));s.addEventListener('dismiss',done);document.body.append(s);return s}
+function ask(msg,yes='Continue',danger){return new Promise(ok=>{let v=false;const s=sheet('Please confirm',h('p',null,msg),h('div',{class:'row'},h('button',{class:danger?'danger':'pri',onclick:()=>{v=true;closeSheet()}},yes),h('button',{onclick:closeSheet},'Cancel')));s.onclose2=()=>ok(v)})}
+function promptText(title,value='',multi){return new Promise(ok=>{let v=null;const i=h(multi?'textarea':'input',{value});const s=sheet(title,h('form',{onsubmit:e=>{e.preventDefault();v=i.value.trim();closeSheet()}},i,h('div',{class:'row'},h('button',{class:'pri'},'Save'))));s.onclose2=()=>ok(v);i.focus()})}
+function choose(title,opts){return new Promise(ok=>{let v=null;const s=sheet(title,h('div',{class:'row'},opts.map(([val,l])=>h('button',{onclick:()=>{v=val;closeSheet()}},l))));s.onclose2=()=>ok(v)})}
+function busy(msg,i,n){const b=$('#busy');if(!msg){b.hidden=true;return}b.hidden=false;b.replaceChildren(h('div',null,msg),n?h('progress',{max:n,value:i}):'',n?h('div',{class:'mute'},`${i} of ${n}`):'')}
+const paint=()=>new Promise(r=>setTimeout(r,0));
+function field(label,obj,key,save,type='text',opts){let i;const set=v=>{obj[key]=v;save()};
+ if(type==='area')i=h('textarea',{value:obj[key]||'',oninput:e=>set(e.target.value)});
+ else if(type==='select')i=h('select',{onchange:e=>set(e.target.value)},opts.map(([v,l])=>h('option',{value:v,selected:String(obj[key]||'')===v},l)));
+ else if(type==='check')i=h('input',{type:'checkbox',checked:!!obj[key],onchange:e=>set(e.target.checked)});
+ else i=h('input',{type,value:obj[key]||'',oninput:e=>set(e.target.value)});
+ return h('label',{class:'f'},h('span',null,label),i)}
+/* autosave: coalesce typing, flush when leaving */
+const dirty=new Map();let dirtyT;
+function later(store,rec){dirty.set(store+rec.id,[store,rec]);const e=$('#saved');if(e)e.textContent='Unsaved…';clearTimeout(dirtyT);dirtyT=setTimeout(flush,500)}
+function flush(){clearTimeout(dirtyT);const l=[...dirty.values()];dirty.clear();return Promise.all(l.map(([s,r])=>s==='settings'?saveCfg():put(s,r)))}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+
+/* ---------- thumbnails: load near the viewport, release when far ---------- */
+const urls=new Map();let pageURLs=[];
+const tmpURL=b=>{const u=URL.createObjectURL(b);pageURLs.push(u);return u};
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+const io=new IntersectionObserver(es=>{for(const e of es){const i=e.target;if(e.isIntersecting)loadThumb(i);else if(urls.has(i)){URL.revokeObjectURL(urls.get(i));urls.delete(i);i.src=BLANK}}},{rootMargin:'600px'});
+async function loadThumb(i){if(urls.has(i)||i.dataset.loading)return;i.dataset.loading=1;try{const r=await dbGet('thumbs',i.dataset.blob);if(!r){i.alt='Missing image';return}const u=URL.createObjectURL(r.blob);urls.set(i,u);i.src=u}catch(e){i.alt='Missing image'}finally{delete i.dataset.loading}}
+function thumb(img){const i=h('img',{alt:img.title||'Reference',src:BLANK,draggable:false,style:`aspect-ratio:${img.w&&img.h?img.w/img.h:1}`});i.dataset.blob=img.blobId;io.observe(i);return i}
+function releaseURLs(){io.disconnect();for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();pageURLs.forEach(URL.revokeObjectURL);pageURLs=[]}
+async function fullURL(img){const r=await dbGet('blobs',img.blobId);if(!r){toast('The original file for this image is missing. Restore it from a backup or use Replace.');return BLANK}return tmpURL(r.blob)}
+
+/* ---------- images ---------- */
+function decode(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>ok({img:i,done:()=>URL.revokeObjectURL(u)});i.onerror=()=>{URL.revokeObjectURL(u);no(Error('unsupported'))};i.src=u})}
+function canvas(w,h_){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h_));return c}
+const toBlob=(c,type='image/jpeg',q=.84)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('Could not create image (it may be too large for this device).')),type,q));
+/* dominant colors + 64-bit difference hash, used for palettes and similarity */
+function analyse(el){const c=canvas(32,32),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(el,0,0,32,32);const d=x.getImageData(0,0,32,32).data,b=new Map();
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>6)*16+(d[i+1]>>6)*4+(d[i+2]>>6);const v=b.get(k)||[0,0,0,0];v[0]+=d[i];v[1]+=d[i+1];v[2]+=d[i+2];v[3]++;b.set(k,v)}
+ const cols=[...b.values()].sort((a,z)=>z[3]-a[3]).slice(0,6).map(v=>'#'+v.slice(0,3).map(n=>Math.round(n/v[3]).toString(16).padStart(2,'0')).join(''));
+ const s=canvas(9,8),y=s.getContext('2d',{willReadFrequently:true});y.drawImage(el,0,0,9,8);const p=y.getImageData(0,0,9,8).data,lum=i=>p[i*4]*3+p[i*4+1]*6+p[i*4+2];let ph='';for(let r=0;r<8;r++)for(let q=0;q<8;q++)ph+=lum(r*9+q)>lum(r*9+q+1)?1:0;return{colors:cols.length?cols:['#000000'],phash:ph}}
+async function process_(file){const d=await decode(file);try{const w=d.img.naturalWidth,ht=d.img.naturalHeight,k=Math.min(1,cfg.thumb/Math.max(w,ht));const c=canvas(w*k,ht*k),x=c.getContext('2d');x.fillStyle='#191816';x.fillRect(0,0,c.width,c.height);x.drawImage(d.img,0,0,c.width,c.height);const t=await toBlob(c,'image/jpeg',.82);return{w,h:ht,thumb:t,...analyse(c)}}finally{d.done()}}
+async function hashBlob(b){const buf=await b.arrayBuffer();if(crypto.subtle)return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('');let a=2166136261;for(const v of new Uint8Array(buf))a=Math.imul(a^v,16777619);return 'f'+(a>>>0).toString(16)+'-'+buf.byteLength}
+const titleFrom=n=>{const t=(n||'').replace(/\.[^.]+$/,'');return /^(img|image|photo|dsc)?[_-]?\d*$/i.test(t)||/^[0-9A-F-]{30,}$/i.test(t)?'':t};
+async function importFiles(files,meta={}){files=[...files];if(!files.length)return[];
+ const bytes=files.reduce((a,f)=>a+f.size,0);
+ if(navigator.storage?.estimate){const e=await navigator.storage.estimate();if(e.quota&&bytes*1.1>e.quota-e.usage){toast(`Not enough storage: these need ${size(bytes)} and about ${size(e.quota-e.usage)} is free. Nothing was imported.`,null,null,9000);return[]}}
+ const added=[],bad=[];let dupMode=null,skipped=0;
+ for(let n=0;n<files.length;n++){const f=files[n];busy('Importing images…',n+1,files.length);await paint();
+  try{const hash=await hashBlob(f);const dup=all('images').find(i=>i.hash===hash&&!i.trashed);
+   if(dup){if(!dupMode){busy();dupMode=await choose(`“${dup.title||f.name}” is already in your library`,[['skip','Skip duplicates'],['keep','Keep both copies']])||'skip'}if(dupMode==='skip'){skipped++;added.length;continue}}
+   const p=await process_(f);const blobId=dup?dup.blobId:uid();
+   const rec={id:uid(),blobId,hash,title:titleFrom(f.name),creator:'',sourceURL:'',origin:'',description:'',notes:'',categoryId:'',tagIds:[],artistIds:[],dateCreated:'',favorite:false,archived:false,trashed:0,viewedAt:0,order:now()+n,w:p.w,h:p.h,bytes:f.size,type:f.type,fileName:f.name,colors:p.colors,phash:p.phash,annotations:[],addedAt:now(),...structuredClone(meta.fields||{})};
+   rec.createdAt=rec.updatedAt=now();
+   await write(['blobs','thumbs','images'],t=>{if(!dup){t.objectStore('blobs').put({id:blobId,blob:f});t.objectStore('thumbs').put({id:blobId,blob:p.thumb})}t.objectStore('images').put(rec)});
+   S.images.set(rec.id,rec);added.push(rec)}
+  catch(e){if(e.name==='QuotaExceededError'){bad.push(`${f.name}: storage is full. Import stopped here.`);break}bad.push(`${f.name}: ${e.message==='unsupported'?'this browser cannot read that format or the file is damaged (for HEIC, export it from Photos as JPEG)':e.message}`)}}
+ busy();
+ for(const [s,id] of meta.links||[]){const r=get(s,id);if(r){r.imageIds=[...new Set([...(r.imageIds||[]),...added.map(a=>a.id)])];await put(s,r)}}
+ if(bad.length)sheet('Some files were not imported',h('p',{class:'mute'},`${added.length} imported, ${bad.length} failed.`),bad.map(b=>h('p',null,b)));
+ else toast(`${added.length} image${added.length===1?'':'s'} saved`+(skipped?`, ${skipped} duplicate${skipped>1?'s':''} skipped`:''),added.length?'Tag or collect':null,()=>bulkSheet(added.map(a=>a.id)));
+ if(added.length)navigator.storage?.persist?.();
+ return added}
+function fileInput(cb,accept='image/*',multiple=true){const i=h('input',{type:'file',accept,multiple,style:'display:none',onchange:()=>{const f=[...i.files];i.remove();cb(f)},oncancel:()=>i.remove()});document.body.append(i);i.click()}
+const quickAdd=()=>fileInput(async f=>{await importFiles(f);render()});
+function organizedImport(){const m={title:'',creator:'',sourceURL:'',origin:'',description:'',notes:'',categoryId:'',tags:'',dateCreated:'',favorite:false},picks={collections:'',artists:'',projects:''},no=()=>{};
+ const opt=s=>[['','—'],...live(s).map(x=>[x.id,x.title||x.name])];
+ sheet('Import with details',h('p',{class:'mute'},'Everything here is optional and applies to all images you choose.'),
+  field('Title',m,'title',no),field('Creator or artist',m,'creator',no),field('Source website or URL',m,'sourceURL',no,'url'),field('Original image source',m,'origin',no),field('Description',m,'description',no,'area'),field('Personal notes',m,'notes',no,'area'),
+  field('Category',m,'categoryId',no,'select',opt('categories')),field('Tags (comma separated)',m,'tags',no),field('Collection',picks,'collections',no,'select',opt('collections')),field('Related artist profile',picks,'artists',no,'select',opt('artists')),field('Related project',picks,'projects',no,'select',opt('projects')),field('Date created or discovered',m,'dateCreated',no,'date'),field('Favorite',m,'favorite',no,'check'),
+  h('button',{class:'pri',onclick:()=>fileInput(async f=>{closeSheet();const{tags,...fields}=m;fields.tagIds=await tagIdsFor(tags);if(picks.artists)fields.artistIds=[picks.artists];if(!fields.title)delete fields.title;const links=[];for(const s of['collections','projects'])if(picks[s])links.push([s,picks[s]]);await importFiles(f,{fields,links});render()})},'Choose images'))}
+async function tagIdsFor(str){const out=[];for(const n of String(str||'').split(',').map(s=>s.trim()).filter(Boolean)){let t=all('tags').find(t=>t.name.toLowerCase()===n.toLowerCase());if(!t){t={id:uid(),name:n};await put('tags',t)}out.push(t.id)}return[...new Set(out)]}
+const tagName=id=>get('tags',id)?.name,catName=id=>get('categories',id)?.name||'';
+const imgTitle=i=>i.title||'Untitled';
+/* a file is removed only once no other record shares it */
+async function destroyImage(img){S.images.delete(img.id);const shared=all('images').some(i=>i.blobId===img.blobId);
+ await write(['images','blobs','thumbs'],t=>{t.objectStore('images').delete(img.id);if(!shared){t.objectStore('blobs').delete(img.blobId);t.objectStore('thumbs').delete(img.blobId)}});
+ for(const s of['collections','research','ideas','projects','artists','boards'])for(const r of all(s)){let c=0;for(const k of['imageIds','sketchIds','finalIds'])if(r[k]?.includes(img.id)){r[k]=r[k].filter(x=>x!==img.id);c=1}for(const k of['coverImageId','profileImageId'])if(r[k]===img.id){r[k]='';c=1}if(c)await put(s,r)}
+ for(const e of all('elements'))if(e.imageId===img.id)await del('elements',e.id)}
+const IMGKEYS=['imageIds','sketchIds','finalIds'];
+function usage(id){const has=r=>!r.trashed&&IMGKEYS.some(k=>r[k]?.includes(id));const bids=new Set(all('elements').filter(e=>e.imageId===id).map(e=>e.boardId));
+ return{collections:all('collections').filter(has),boards:[...bids].map(b=>get('boards',b)).filter(b=>b&&!b.trashed),research:all('research').filter(has),ideas:all('ideas').filter(has),projects:all('projects').filter(has)}}
+
+/* ---------- zip (store method) ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return~c>>>0}
+function head(len,fields){const b=new Uint8Array(len),v=new DataView(b.buffer);let p=0;for(const[n,x]of fields){n===2?v.setUint16(p,x,true):v.setUint32(p,x,true);p+=n}return b}
+async function makeZip(entries,progress){const parts=[],central=[];let off=0,n=0;if(entries.length>65000)throw Error('Too many files for one ZIP. Export in smaller selections.');
+ for(const e of entries){const blob=await e.get();if(!blob)throw Error('Missing file: '+e.name);const crc=crc32(new Uint8Array(await blob.arrayBuffer())),name=new TextEncoder().encode(e.name),sz=blob.size;
+  parts.push(head(30,[[4,0x04034b50],[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,crc],[4,sz],[4,sz],[2,name.length],[2,0]]),name,blob);
+  central.push(head(46,[[4,0x02014b50],[2,20],[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,crc],[4,sz],[4,sz],[2,name.length],[2,0],[2,0],[2,0],[2,0],[4,0],[4,off]]),name);
+  off+=30+name.length+sz;if(off>4e9)throw Error('This export is over 4 GB. In Library, use Select and export in smaller batches.');progress?.(++n,entries.length);if(n%5===0)await paint()}
+ const cs=central.reduce((a,p)=>a+p.length,0);
+ return new Blob([...parts,...central,head(22,[[4,0x06054b50],[2,0],[2,0],[2,entries.length],[2,entries.length],[4,cs],[4,off],[2,0]])],{type:'application/zip'})}
+async function readZip(file){const tail=new Uint8Array(await file.slice(Math.max(0,file.size-66000)).arrayBuffer()),tv=new DataView(tail.buffer);let p=tail.length-22;while(p>=0&&tv.getUint32(p,true)!==0x06054b50)p--;if(p<0)throw Error('Not a ZIP file, or it is truncated.');
+ const n=tv.getUint16(p+10,true),cs=tv.getUint32(p+12,true),co=tv.getUint32(p+16,true),cd=new Uint8Array(await file.slice(co,co+cs).arrayBuffer()),v=new DataView(cd.buffer),out=new Map();let q=0;
+ for(let i=0;i<n;i++){if(v.getUint32(q,true)!==0x02014b50)throw Error('The ZIP directory is damaged.');const method=v.getUint16(q+10,true),crc=v.getUint32(q+16,true),csz=v.getUint32(q+20,true),nl=v.getUint16(q+28,true),xl=v.getUint16(q+30,true),cl=v.getUint16(q+32,true),lo=v.getUint32(q+42,true);
+  const name=new TextDecoder().decode(cd.subarray(q+46,q+46+nl));out.set(name,{method,crc,csz,lo});q+=46+nl+xl+cl}
+ return{names:out,async get(name,type){const e=out.get(name);if(!e)return null;const l=new DataView(await file.slice(e.lo,e.lo+30).arrayBuffer()),start=e.lo+30+l.getUint16(26,true)+l.getUint16(28,true);let b=file.slice(start,start+e.csz,type);
+   if(e.method===8){if(!self.DecompressionStream)throw Error('This browser cannot read compressed ZIPs. Use the original backup file.');b=new Blob([await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()],{type})}else if(e.method!==0)throw Error('Unsupported ZIP compression.');
+   if(crc32(new Uint8Array(await b.arrayBuffer()))!==e.crc)throw Error('The backup is corrupted (checksum failed for '+name+').');return b}}}
+
+/* ---------- save a file out of the app ---------- */
+/* shown as a second tap because iOS only allows sharing straight from a tap */
+function deliver(blob,name,note){const file=new File([blob],name,{type:blob.type});const u=URL.createObjectURL(blob);
+ const s=sheet('Ready to save',h('p',null,`${name} (${size(blob.size)})`),note?h('p',{class:'mute'},note):'',h('div',{class:'row'},
+  navigator.canShare?.({files:[file]})?h('button',{class:'pri',onclick:()=>navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')fail(e)})},'Share / Save to Files'):'',
+  h('a',{class:'btn',href:u,download:name},'Download')));s.onclose2=()=>setTimeout(()=>URL.revokeObjectURL(u),60000)}
+
+/* ---------- backup and restore ---------- */
+/* subset: {store:[records]}; omitted = whole library */
+async function buildBackup(subset){await flush();const stores={};for(const s of DATA)stores[s]=subset?(subset[s]||[]):all(s);
+ if(!subset){const{aiKey,...c}=cfg;stores.settings=[c]}
+ const ids=[...new Set(stores.images.map(i=>i.blobId))],blobs=[],entries=[];
+ for(const id of ids){const b=await dbGet('blobs',id),t=await dbGet('thumbs',id);if(!b){throw Error(`An original file is missing (${stores.images.find(i=>i.blobId===id).title||'Untitled'}). Replace or delete that image, then back up again.`)}
+  const rec={id,file:`images/${id}.${extOf(b.blob.type)}`,type:b.blob.type,size:b.blob.size,thumb:t?`thumbs/${id}.jpg`:''};blobs.push(rec);
+  entries.push({name:rec.file,get:async()=>(await dbGet('blobs',id)).blob});if(t)entries.push({name:rec.thumb,get:async()=>(await dbGet('thumbs',id)).blob})}
+ const manifest=new Blob([JSON.stringify({app:'creative-vault',version:1,date:now(),stores,blobs})],{type:'application/json'});
+ entries.unshift({name:'manifest.json',get:async()=>manifest});
+ return makeZip(entries,(i,n)=>busy('Building backup…',i,n))}
+async function exportBackup(subset,label='backup'){try{busy('Building backup…');const z=await buildBackup(subset);busy();if(!subset){cfg.lastBackup=now();saveCfg()}
+  deliver(z,`CreativeVault ${label} ${new Date().toISOString().slice(0,10)}.zip`,'Save it outside this app, such as in iCloud Drive or on a computer.')}catch(e){busy();fail(e)}}
+async function readBackup(file){const z=await readZip(file);const m=await z.get('manifest.json');if(!m)throw Error('This ZIP has no Creative Vault manifest.');let man;try{man=JSON.parse(await m.text())}catch{throw Error('The backup manifest is corrupted.')}
+ if(man.app!=='creative-vault'||!man.stores||!Array.isArray(man.blobs))throw Error('This is not a Creative Vault backup.');if(man.version>1)throw Error('This backup was made by a newer version of Creative Vault.');
+ for(const s of DATA){man.stores[s]||=[];if(!Array.isArray(man.stores[s])||man.stores[s].some(r=>!r||typeof r.id!=='string'))throw Error('Invalid records in '+s)}
+ const files=[];let n=0;for(const b of man.blobs){busy('Checking backup…',++n,man.blobs.length);const blob=await z.get(b.file,b.type);if(!blob||blob.size!==b.size)throw Error('Backup is incomplete: '+b.file);const t=b.thumb?await z.get(b.thumb,'image/jpeg'):null;files.push({id:b.id,blob,thumb:t});if(n%5===0)await paint()}
+ const have=new Set(man.blobs.map(b=>b.id));if(man.stores.images.some(i=>!have.has(i.blobId)))throw Error('Backup is missing files for some images.');
+ return{man,files}}
+/* everything is validated first, then written in ONE transaction: it all applies or none of it does */
+async function applyBackup({man,files},replace){await flush();const report={added:0,updated:0,kept:0};const plan={};
+ for(const s of DATA){plan[s]=[];for(const r of man.stores[s]){const cur=!replace&&S[s].get(r.id);if(!cur){plan[s].push(structuredClone(r));report.added++}else if((r.updatedAt||0)>(cur.updatedAt||0)){plan[s].push(structuredClone(r));report.updated++}else report.kept++}}
+ /* merge: same-named tags and categories fold into the existing ones */
+ if(!replace)for(const[s,keys]of[['tags',['tagIds']],['categories',['categoryId']]]){const map={};plan[s]=plan[s].filter(r=>{const same=all(s).find(x=>x.id!==r.id&&x.name.toLowerCase()===String(r.name).toLowerCase());if(same){map[r.id]=same.id;report.added--}return!same});
+   for(const st of DATA)for(const r of plan[st])for(const k of keys){if(Array.isArray(r[k]))r[k]=[...new Set(r[k].map(v=>map[v]||v))];else if(map[r[k]])r[k]=map[r[k]]}}
+ busy('Writing library…');try{await write(STORES,t=>{if(replace)for(const s of[...DATA,'blobs','thumbs'])t.objectStore(s).clear();
+  for(const s of DATA)for(const r of plan[s])t.objectStore(s).put(r);
+  for(const f of files){t.objectStore('blobs').put({id:f.id,blob:f.blob});if(f.thumb)t.objectStore('thumbs').put({id:f.id,blob:f.thumb})}
+  if(replace&&man.stores.settings?.[0])t.objectStore('settings').put({...cfg,...man.stores.settings[0],id:'main',aiKey:cfg.aiKey,onboarded:true,seeded:true})})}finally{busy()}
+ await loadAll();if(replace){cfg={...cfg,...await dbGet('settings','main')};applyCfg()}return report}
+function restoreFlow(){fileInput(async([f])=>{if(!f)return;try{busy('Reading backup…');const b=await readBackup(f);busy();
+  const c=Object.fromEntries(DATA.map(s=>[s,b.man.stores[s].length]));
+  const mode=await choose(`Backup from ${fmt(b.man.date)}: ${c.images} images, ${c.boards} boards, ${c.ideas} ideas, ${c.projects} projects`,[['merge','Merge into my library'],['replace','Full restore (replace everything)']]);if(!mode)return;
+  if(mode==='replace'&&all('images').length+all('boards').length+all('research').length+all('ideas').length){const a=await choose('A full restore erases the current library first.',[['backup','Back up current library first'],['go','Replace without backup']]);if(a==='backup')return exportBackup(null,'before-restore');if(a!=='go')return}
+  const r=await applyBackup(b,mode==='replace');await render();sheet('Restore complete',h('p',null,`${r.added} records added, ${r.updated} updated with newer versions, ${r.kept} already up to date.`))}
+ catch(e){busy();sheet('Restore stopped',h('p',null,e.message),h('p',{class:'mute'},'Your current library was not changed.'))}},'.zip,application/zip',false)}
+/* ---------- shell ---------- */
+const routes={};
+const NAV=[['home','Home'],['library','Library'],['boards','Boards'],['ideas','Ideas'],['projects','Projects']];
+let seq=0,onLeave=null;
+async function render(){const my=++seq;await flush();if(my!==seq)return;onLeave?.();onLeave=null;releaseURLs();
+ const[,name='home',id]=location.hash.split('/');const view=routes[name]||routes.home;const main=h('main');
+ let title='';const actions=[];const ctx={main,id,title:t=>title=t,action:(l,f,label)=>actions.push(h('button',{onclick:f,'aria-label':label||l},l)),alive:()=>my===seq};
+ $('#app').replaceChildren(main);
+ try{await view(ctx)}catch(e){fail(e);main.append(h('div',{class:'empty'},'This page could not be shown.'))}
+ if(my!==seq)return;
+ const header=h('header',null,id?h('button',{onclick:()=>history.length>1?history.back():go('home'),'aria-label':'Back'},'‹'):'',h('h1',null,title),h('span',{id:'saved'}),...actions,h('button',{onclick:()=>go('search'),'aria-label':'Search'},'⌕'),h('button',{onclick:menu,'aria-label':'Menu'},'☰'));
+ $('#app').prepend(header);$('#app').append(h('nav',null,NAV.map(([r,l])=>h('a',{href:'#/'+r,class:r===name?'on':''},l))));}
+addEventListener('hashchange',()=>{closeSheet();render();scrollTo(0,0)});
+const go=p=>location.hash='#/'+p;
+function menu(){sheet('Creative Vault',h('div',{class:'list'},[['research','Research'],['artists','Artists'],['collections','Collections and folders'],['notes','Quick notes'],['generator','Concept generator'],['discover','Discover'],['palettes','Saved palettes'],['trash','Archive and trash'],['settings','Settings and backup']].map(([r,l])=>h('a',{href:'#/'+r,onclick:closeSheet},l))),h('div',{class:'row'},h('button',{onclick:()=>{closeSheet();newNote()}},'＋ Quick note')))}
+const empty=(msg,...btns)=>h('div',{class:'empty'},h('p',null,msg),h('div',{class:'row',style:'justify-content:center'},btns));
+const btn=(l,f,cls)=>h('button',{class:cls,onclick:f},l);
+
+/* ---------- grids ---------- */
+function tile(img,{onclick,sel,cap}={}){return h('div',{class:'tile'+(sel?' sel':''),onclick:onclick||(()=>go('image/'+img.id)),role:'button',tabIndex:0},thumb(img),cap?h('div',{class:'cap'},cap):'')}
+/* rendered in pages of 60 so thousands of images never hit the DOM at once */
+function grid(list,make,{masonry,cols=cfg.cols,gap}={}){const g=h('div',{class:masonry?'masonry':'grid',style:`--cols:${cols};${gap!=null?`--gap:${gap}px`:''}`});const end=h('div',{style:'height:2px'});let n=0,ob;
+ const more=()=>{g.append(...list.slice(n,n+60).map(make));n+=60;if(n>=list.length){ob?.disconnect();end.remove()}};
+ more();if(n<list.length){ob=new IntersectionObserver(e=>{if(e[0].isIntersecting){more();if(n<list.length){ob.unobserve(end);ob.observe(end)}}},{rootMargin:'900px'});ob.observe(end)}return h('div',null,g,n<list.length?end:'')}
+/* pick images from the library */
+function pickImages(title='Choose images',already=[]){return new Promise(ok=>{const sel=new Set();let out=null,q='';const box=h('div');
+ const draw=()=>{const list=filterImages({q,sort:'added'}).filter(i=>!already.includes(i.id));box.replaceChildren(list.length?grid(list,i=>{const t=tile(i,{sel:sel.has(i.id),onclick:()=>{sel.has(i.id)?sel.delete(i.id):sel.add(i.id);t.classList.toggle('sel')}});return t}):empty('No matching images.'))};
+ const s=sheet(title,h('div',{class:'row'},h('input',{class:'grow',type:'search',placeholder:'Filter by title or tag',oninput:debounce(e=>{q=e.target.value;draw()})})),h('div',{class:'row'},btn('Add selected',()=>{out=[...sel];closeSheet()},'pri'),btn('Import new',()=>fileInput(async f=>{const a=await importFiles(f);out=[...sel,...a.map(x=>x.id)];closeSheet();ok(out)}))),box);s.onclose2=()=>ok(out||[]);draw()})}
+
+/* ---------- filtering ---------- */
+const words=q=>String(q||'').toLowerCase().split(/\s+/).filter(Boolean);
+const match=(text,q)=>{const t=String(text).toLowerCase();return words(q).every(w=>t.includes(w))};
+const imgText=i=>[i.title,i.creator,i.description,i.notes,i.origin,i.sourceURL,catName(i.categoryId),...(i.tagIds||[]).map(tagName),...(i.artistIds||[]).map(a=>get('artists',a)?.title)].join(' ');
+function filterImages(f){const onBoard=f.noBoard?new Set(all('elements').filter(e=>get('boards',e.boardId)&&!get('boards',e.boardId).trashed).map(e=>e.imageId)):null;
+ const proj=f.project&&get('projects',f.project),col=f.collection&&get('collections',f.collection),art=f.artist&&get('artists',f.artist);
+ let inProj;if(proj){inProj=new Set(IMGKEYS.flatMap(k=>proj[k]||[]));for(const e of all('elements'))if(proj.boardIds?.includes(e.boardId))inProj.add(e.imageId)}
+ const l=live('images').filter(i=>(!f.q||match(imgText(i),f.q))&&(!f.category||i.categoryId===f.category)&&(f.tags||[]).every(t=>i.tagIds.includes(t))&&(!f.fav||i.favorite)&&(!onBoard||!onBoard.has(i.id))&&(!f.untagged||!i.tagIds.length)&&(!f.unsorted||(!i.categoryId&&!i.tagIds.length&&!all('collections').some(c=>c.imageIds.includes(i.id))))&&(!inProj||inProj.has(i.id))&&(!col||col.imageIds.includes(i.id))&&(!art||i.artistIds?.includes(art.id))&&(!f.from||i.addedAt>=+new Date(f.from+'T00:00'))&&(!f.to||i.addedAt<=+new Date(f.to+'T23:59:59')));
+ const by={added:(a,b)=>b.addedAt-a.addedAt,created:(a,b)=>(b.dateCreated||'').localeCompare(a.dateCreated||''),title:(a,b)=>imgTitle(a).localeCompare(imgTitle(b)),artist:(a,b)=>(a.creator||'~').localeCompare(b.creator||'~'),viewed:(a,b)=>b.viewedAt-a.viewedAt,fav:(a,b)=>b.favorite-a.favorite||b.addedAt-a.addedAt,custom:(a,b)=>a.order-b.order};
+ return l.sort(by[f.sort]||by.added)}
+
+/* ---------- home ---------- */
+routes.home=({main,title,action})=>{title('Creative Vault');action('＋',quickAdd,'Add image');
+ const imgs=filterImages({sort:'added'});
+ if(!imgs.length)main.append(empty('Your vault is empty. Save the first thing that caught your eye.',btn('Add images',quickAdd,'pri'),btn('Restore a backup',restoreFlow)));
+ else if(now()-cfg.lastBackup>14*864e5)main.append(h('div',{class:'row'},h('span',{class:'mute grow'},cfg.lastBackup?`Last full backup: ${fmt(cfg.lastBackup)}`:'This library has not been backed up yet.'),btn('Back up',()=>exportBackup())));
+ const sec={quick:()=>h('div',{class:'row scroll'},btn('Add image',quickAdd,'pri'),btn('Import with details',organizedImport),btn('New board',newBoard),btn('New idea',()=>create('ideas')),btn('Research page',()=>create('research')),btn('New project',()=>create('projects')),btn('Quick note',newNote)),
+  recent:()=>imgs.length&&grid(imgs.slice(0,9),i=>tile(i),{cols:3}),
+  continue:()=>{const l=[...live('ideas').filter(i=>i.status!=='Completed'&&i.status!=='Archived').map(x=>['idea',x]),...live('projects').filter(p=>p.status!=='Completed').map(x=>['project',x]),...live('boards').map(x=>['board',x])].sort((a,b)=>b[1].updatedAt-a[1].updatedAt).slice(0,5);return l.length&&h('div',{class:'list'},l.map(([k,x])=>h('a',{href:`#/${k}/${x.id}`},h('span',{class:'grow'},x.title||'Untitled'),h('span',{class:'mute'},k))))},
+  daily:()=>{if(!imgs.length)return null;const box=h('div');const draw=()=>{const old=imgs.slice().sort((a,b)=>(a.viewedAt||0)-(b.viewedAt||0)).slice(0,Math.max(5,imgs.length>>2));const i=pick(old),col=pick(live('collections').filter(c=>c.imageIds.some(x=>get('images',x)))),idea=pick([...live('ideas').map(x=>['idea',x]),...live('research').map(x=>['page',x])]);
+     const ci=col&&get('images',pick(col.imageIds.filter(x=>get('images',x))));
+     box.replaceChildren(h('div',{class:'grid',style:'--cols:2'},tile(i,{cap:'Forgotten reference'}),ci?tile(ci,{cap:col.title,onclick:()=>go('collection/'+col.id)}):''),idea?h('p',null,'Revisit: ',h('a',{href:`#/${idea[0]}/${idea[1].id}`},idea[1].title||'Untitled')):'',h('div',{class:'row'},btn('Refresh',draw)))};draw();return box},
+  tags:()=>{const c=new Set();for(const i of all('images').sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,200))for(const t of i.tagIds)if(tagName(t))c.add(t);const l=c.size?[...c].slice(0,14):[];const cats=all('categories').filter(k=>imgs.some(i=>i.categoryId===k.id)).slice(0,8);return (l.length||cats.length)&&h('div',{class:'row'},l.map(t=>h('button',{class:'chip',onclick:()=>{lib={tags:[t],sort:cfg.sort};go('library')}},tagName(t))),cats.map(k=>h('button',{class:'chip pri',onclick:()=>{lib={category:k.id,sort:cfg.sort};go('library')}},k.name)))},
+  favorites:()=>{const l=imgs.filter(i=>i.favorite).sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,9);return l.length&&grid(l,i=>tile(i),{cols:3})},
+  viewed:()=>{const l=[...live('images'),...live('boards'),...live('research'),...live('ideas')].filter(x=>x.viewedAt).sort((a,b)=>b.viewedAt-a.viewedAt).slice(0,6);return l.length&&h('div',{class:'list'},l.map(x=>{const k=S.images.has(x.id)?'image':S.boards.has(x.id)?'board':S.ideas.has(x.id)?'idea':'page';return h('a',{href:`#/${k}/${x.id}`},h('span',{class:'grow'},x.title||'Untitled'),h('span',{class:'mute'},k))}))}};
+ for(const[k,on]of cfg.home){const c=on&&sec[k]?.();if(c)main.append(h('h2',null,HOME[k]),c)}};
+
+/* ---------- library ---------- */
+let lib={},selecting=false;const chosen=new Set();
+routes.library=({main,title,action})=>{title('Library');lib.sort||=cfg.sort;action('＋',()=>sheet('Add to library',h('div',{class:'row'},btn('Quick capture',()=>{closeSheet();quickAdd()},'pri'),btn('Import with details',organizedImport))),'Add image');
+ action(selecting?'Done':'Select',()=>{selecting=!selecting;chosen.clear();render()});
+ const box=h('div'),count=h('div',{class:'mute'}),sc=h('span',{class:'grow'},chosen.size+' selected');
+ const draw=()=>{const list=filterImages(lib);const active=Object.entries(lib).filter(([k,v])=>k!=='sort'&&k!=='q'&&v&&v.length!==0).length;count.textContent=`${list.length} image${list.length===1?'':'s'}`+(active?` · ${active} filter${active>1?'s':''} on`:'');
+  box.replaceChildren(list.length?grid(list,i=>{const t=tile(i,{sel:chosen.has(i.id),onclick:selecting?()=>{chosen.has(i.id)?chosen.delete(i.id):chosen.add(i.id);t.classList.toggle('sel');sc.textContent=chosen.size+' selected'}:null});return t},{masonry:cfg.layout==='masonry'}):empty(live('images').length?'Nothing matches these filters.':'No images yet. Add from Photos or Files.',live('images').length?btn('Clear filters',()=>{lib={sort:cfg.sort};render()}):btn('Add images',quickAdd,'pri')))};
+ main.append(h('div',{class:'row'},h('input',{class:'grow',type:'search',placeholder:'Search images',value:lib.q||'',oninput:debounce(e=>{lib.q=e.target.value;draw()})}),btn('Filter',filterSheet)),count,box);
+ if(selecting)main.append(h('div',{class:'bar row'},sc,btn('All',()=>{filterImages(lib).forEach(i=>chosen.add(i.id));render()}),btn('Actions',()=>chosen.size?bulkSheet([...chosen]):toast('Select some images first'),'pri')));
+ draw()};
+function filterSheet(){const f={...lib};f.tags=[...(f.tags||[])];const no=()=>{};const opt=(s,l)=>[['',l],...all(s).filter(x=>!x.trashed).map(x=>[x.id,x.title||x.name])];
+ sheet('Filter and sort',
+  all('searches').length?h('div',{class:'row'},all('searches').map(s=>h('span',null,h('button',{class:'chip pri',onclick:()=>{lib={...s.filter};closeSheet();render()}},s.name),h('button',{class:'chip','aria-label':'Delete saved search',onclick:e=>{del('searches',s.id);e.target.parentNode.remove()}},'✕')))):'',
+  field('Sort by',f,'sort',no,'select',[['added','Date added'],['created','Date created'],['title','Title'],['artist','Artist'],['viewed','Recently viewed'],['fav','Favorites first'],['custom','Custom order']]),
+  field('Category',f,'category',no,'select',opt('categories','Any')),field('Artist profile',f,'artist',no,'select',opt('artists','Any')),field('Collection',f,'collection',no,'select',opt('collections','Any')),field('Project',f,'project',no,'select',opt('projects','Any')),
+  h('div',{class:'mute'},'Tags (all must match)'),h('div',{class:'row'},all('tags').sort((a,b)=>a.name.localeCompare(b.name)).map(t=>h('button',{class:'chip'+(f.tags.includes(t.id)?' on':''),onclick:e=>{const i=f.tags.indexOf(t.id);i<0?f.tags.push(t.id):f.tags.splice(i,1);e.target.classList.toggle('on')}},t.name))),
+  field('Favorites only',f,'fav',no,'check'),field('Not on any board',f,'noBoard',no,'check'),field('Untagged',f,'untagged',no,'check'),field('Unsorted imports',f,'unsorted',no,'check'),field('Added from',f,'from',no,'date'),field('Added until',f,'to',no,'date'),
+  h('div',{class:'row'},btn('Apply',()=>{lib=f;closeSheet();render()},'pri'),btn('Clear',()=>{lib={sort:cfg.sort};closeSheet();render()}),btn('Save this search',async()=>{const n=await promptText('Name this search');if(n){await put('searches',{id:uid(),name:n,filter:f});lib=f;render()}})))}
+async function addToBoard(ids){const bid=await choose('Add to which board?',[...live('boards').map(b=>[b.id,b.title]),['+','＋ New board']]);if(!bid)return;let b=get('boards',bid);if(!b){const n=await promptText('Board title','New board');if(!n)return;b=await makeBoard(n,cfg.boardType)}await placeImages(b,ids);toast(`Added to ${b.title}`,'Open',()=>go('board/'+b.id))}
+async function addTo(store,ids,label){const id=await choose('Add to which '+label+'?',[...live(store).map(r=>[r.id,r.title]),['+','＋ New']]);if(!id)return;let r=get(store,id);if(!r){const n=await promptText('Title');if(!n)return;r=blank(store,n)}r.imageIds=[...new Set([...(r.imageIds||[]),...ids])];await put(store,r);toast(`Added to ${r.title}`);render()}
+function bulkSheet(ids){const imgs=()=>ids.map(i=>get('images',i)).filter(Boolean);const each=async(fn,msg)=>{for(const i of imgs()){fn(i);await put('images',i)}toast(msg);render()};const act=(l,f,c)=>btn(l,()=>{closeSheet();f()},c);
+ sheet(`${ids.length} image${ids.length>1?'s':''}`,h('div',{class:'row'},
+  act('Add tags',async()=>{const v=await promptText('Tags to add (comma separated)');if(v){const t=await tagIdsFor(v);each(i=>i.tagIds=[...new Set([...i.tagIds,...t])],'Tags added')}}),
+  act('Remove tags',async()=>{const used=[...new Set(imgs().flatMap(i=>i.tagIds))].filter(tagName);if(!used.length)return toast('These images have no tags.');const t=await choose('Remove which tag?',used.map(x=>[x,tagName(x)]));if(t)each(i=>i.tagIds=i.tagIds.filter(x=>x!==t),'Tag removed')}),
+  act('Set category',async()=>{const c=await choose('Category',all('categories').map(c=>[c.id,c.name]));if(c)each(i=>i.categoryId=c,'Category set')}),
+  act('Add to collection',()=>addTo('collections',ids,'collection')),act('Add to project',()=>addTo('projects',ids,'project')),act('Add to board',()=>addToBoard(ids)),
+  act('Favorite',()=>each(i=>i.favorite=true,'Favorited')),act('Unfavorite',()=>each(i=>i.favorite=false,'Removed from favorites')),
+  act('Compare',()=>ids.length>1?go('compare/'+ids.slice(0,6).join(',')):toast('Select two or more')),act('Start an idea',()=>ideaFrom(ids)),
+  act('Move earlier',()=>reorder(ids,-1)),act('Move later',()=>reorder(ids,1)),
+  act('Export',()=>exportImages(ids)),act('Archive',()=>each(i=>i.archived=true,'Archived')),act('Move to trash',()=>each(i=>i.trashed=now(),'Moved to trash'),'danger')))}
+async function reorder(ids,d){const l=filterImages({sort:'custom'});const sel=new Set(ids);const idx=d<0?l.map((_,i)=>i):l.map((_,i)=>l.length-1-i);for(const i of idx){const j=i+d;if(l[i]&&sel.has(l[i].id)&&l[j]&&!sel.has(l[j].id))[l[i],l[j]]=[l[j],l[i]]}for(let i=0;i<l.length;i++)if(l[i].order!==i){l[i].order=i;await put('images',l[i])}lib.sort='custom';render()}
+async function exportImages(ids){const imgs=ids.map(i=>get('images',i)).filter(Boolean);try{if(imgs.length===1){const b=await dbGet('blobs',imgs[0].blobId);if(!b)throw Error('The original file is missing.');return deliver(b.blob,fname(imgs[0].title||'image')+'.'+extOf(b.blob.type))}
+  const c=await choose('Export as',[['zip','Original files (ZIP)'],['bk','Restorable backup with details']]);if(!c)return;
+  if(c==='bk')return exportBackup(subsetFor(imgs),'selection');
+  busy('Preparing…');const z=await makeZip(imgs.map((im,n)=>({name:`${String(n+1).padStart(4,'0')} ${fname(im.title||'image')}.${extOf(im.type)}`,get:async()=>(await dbGet('blobs',im.blobId))?.blob})),(i,n)=>busy('Preparing…',i,n));busy();deliver(z,'CreativeVault images.zip')}catch(e){busy();fail(e)}}
+function subsetFor(imgs,extra={}){const tags=new Set([...imgs.flatMap(i=>i.tagIds),...(extra.boards||[]).flatMap(b=>b.tagIds||[])]),cats=new Set(imgs.map(i=>i.categoryId)),arts=new Set(imgs.flatMap(i=>i.artistIds||[]));return{images:imgs,tags:all('tags').filter(t=>tags.has(t.id)),categories:all('categories').filter(t=>cats.has(t.id)),artists:all('artists').filter(t=>arts.has(t.id)),...extra}}
+
+/* ---------- image detail ---------- */
+function drawMarks(c,marks,W,H){const x=c.getContext('2d'),u=Math.max(W,H)/300;x.lineCap=x.lineJoin='round';
+ for(const m of marks){x.strokeStyle=x.fillStyle=m.color;x.lineWidth=u*1.4;x.globalAlpha=1;const p=m.pts.map(([a,b])=>[a*W,b*H]);const[a,b]=[p[0],p[p.length-1]];x.beginPath();
+  if(m.tool==='pen'){p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()}
+  else if(m.tool==='arrow'){const g=Math.atan2(b[1]-a[1],b[0]-a[0]),l=u*9;x.moveTo(...a);x.lineTo(...b);for(const s of[-.5,.5]){x.moveTo(...b);x.lineTo(b[0]-l*Math.cos(g+s),b[1]-l*Math.sin(g+s))}x.stroke()}
+  else if(m.tool==='circle'){x.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);x.stroke()}
+  else if(m.tool==='highlight'){x.globalAlpha=.32;x.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+  else if(m.tool==='text'){x.font=`${u*11}px sans-serif`;x.shadowColor='#000';x.shadowBlur=u*3;x.fillText(m.text,...a);x.shadowBlur=0}}
+ x.globalAlpha=1}
+function overlay(img){const k=Math.min(1,1600/Math.max(img.w,img.h)),c=canvas(img.w*k,img.h*k);drawMarks(c,img.annotations||[],c.width,c.height);return c}
+const hamming=(a,b)=>{let n=0;for(let i=0;i<64;i++)if(a[i]!==b[i])n++;return n};
+const colorDist=(a,b)=>{const rgb=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const one=(c,l)=>Math.min(...l.map(d=>Math.hypot(...rgb(c).map((v,i)=>v-rgb(d)[i]))));const x=a.slice(0,4),y=b.slice(0,4);return(x.reduce((s,c)=>s+one(c,y),0)/x.length+y.reduce((s,c)=>s+one(c,x),0)/y.length)/2};
+function similar(img){return live('images').filter(i=>i.id!==img.id).map(i=>[i,hamming(i.phash,img.phash)*3+colorDist(i.colors,img.colors)+(i.categoryId&&i.categoryId===img.categoryId?-15:0)-i.tagIds.filter(t=>img.tagIds.includes(t)).length*12]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0])}
+function tagEditor(rec,save){const box=h('div',{class:'row'});const draw=()=>box.replaceChildren(...(rec.tagIds||=[]).filter(tagName).map(t=>h('button',{class:'chip','aria-label':'Remove tag '+tagName(t),onclick:()=>{rec.tagIds=rec.tagIds.filter(x=>x!==t);save();draw()}},tagName(t)+' ✕')),h('button',{class:'chip pri',onclick:()=>{const input=h('input',{placeholder:'New tags, comma separated'});const s=sheet('Add tags',h('form',{onsubmit:async e=>{e.preventDefault();const ids=await tagIdsFor(input.value);rec.tagIds=[...new Set([...rec.tagIds,...ids])];save();closeSheet()}},input,h('div',{class:'row'},h('button',{class:'pri'},'Add'))),h('div',{class:'row'},all('tags').filter(t=>!rec.tagIds.includes(t.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>h('button',{class:'chip',onclick:e=>{rec.tagIds.push(t.id);save();e.target.remove()}},t.name))));s.onclose2=draw}},'＋ Tag'));draw();return h('div',null,h('div',{class:'mute'},'Tags'),box)}
+routes.image=async({main,id,title,action,alive})=>{const img=get('images',id);if(!img){title('Image');main.append(empty('This image no longer exists.',btn('Library',()=>go('library'))));return}
+ title(imgTitle(img));img.viewedAt=now();write('images',t=>t.objectStore('images').put(img));const save=()=>later('images',img);
+ action(img.favorite?'★':'☆',async()=>{img.favorite=!img.favorite;await put('images',img);render()},'Favorite');
+ const url=await fullURL(img);if(!alive())return;const u=usage(id);const link=safeURL(img.sourceURL);
+ const rel=(label,list,path)=>list.length?h('p',null,h('span',{class:'mute'},`${label} (${list.length}): `),list.map((r,i)=>[i?', ':'',h('a',{href:`#/${path}/${r.id}`},r.title||'Untitled')])):'';
+ const notes=live('notes').filter(n=>n.relatedId===id);
+ main.append(h('div',{class:'hero'},h('img',{src:url,alt:imgTitle(img)}),img.annotations.length&&!img.hideMarks?overlay(img):''),
+  img.archived||img.trashed?h('div',{class:'row'},h('span',{class:'mute grow'},img.trashed?'In trash':'Archived'),btn('Restore',async()=>{img.archived=false;img.trashed=0;await put('images',img);render()})):'',
+  h('div',{class:'row scroll'},btn('Add to board',()=>addToBoard([id])),btn('Collect',()=>addTo('collections',[id],'collection')),btn('Annotate',()=>go('annotate/'+id)),btn('Palette',()=>paletteSheet(img)),btn('Start idea',()=>ideaFrom([id])),btn('Similar',()=>{const l=similar(img);sheet('Visually similar',h('p',{class:'mute'},'Ranked by shape, color and shared tags.'),l.length?grid(l,i=>tile(i)):empty('Add more images to compare.'))}),btn('Compare',async()=>{const p=await pickImages('Compare with',[id]);if(p.length)go('compare/'+[id,...p].slice(0,6).join(','))}),
+   img.annotations.length?btn(img.hideMarks?'Show markup':'Hide markup',async()=>{img.hideMarks=!img.hideMarks;await put('images',img);render()}):'',
+   cfg.ai?btn('AI suggest',()=>aiImage(img)):'',
+   btn('Export original',()=>exportImages([id])),link?h('a',{class:'btn',href:link,target:'_blank',rel:'noopener noreferrer'},'View source'):'',
+   btn('Duplicate',async()=>{const c={...structuredClone(img),id:uid(),title:imgTitle(img)+' copy',addedAt:now(),createdAt:0};await put('images',c);go('image/'+c.id)}),btn('Replace',()=>replaceImage(img)),btn('Archive',async()=>{img.archived=true;await put('images',img);history.back()}),btn('Delete',async()=>{img.trashed=now();await put('images',img);history.back();toast('Moved to trash','Undo',()=>{img.trashed=0;put('images',img).then(render)})},'danger')),
+  tagEditor(img,save),field('Title',img,'title',save),field('Creator',img,'creator',save),
+  field('Category',img,'categoryId',save,'select',[['','—'],...all('categories').map(c=>[c.id,c.name])]),field('Personal notes',img,'notes',save,'area'),field('Description',img,'description',save,'area'),field('Source website or URL',img,'sourceURL',save,'url'),field('Original image source',img,'origin',save),field('Date created or discovered',img,'dateCreated',save,'date'),
+  h('div',{class:'mute'},'Artist profiles'),h('div',{class:'row'},(img.artistIds||[]).filter(a=>get('artists',a)).map(a=>h('span',null,h('a',{class:'btn chip',href:'#/artist/'+a},get('artists',a).title),h('button',{class:'chip','aria-label':'Unlink artist',onclick:async()=>{img.artistIds=img.artistIds.filter(x=>x!==a);await put('images',img);render()}},'✕'))),btn('＋ Link artist',async()=>{let a=await choose('Artist',[...live('artists').map(a=>[a.id,a.title]),['+','＋ New artist']]);if(!a)return;if(a==='+'){const n=await promptText('Artist name',img.creator);if(!n)return;const r=blank('artists',n);await put('artists',r);a=r.id}img.artistIds=[...new Set([...(img.artistIds||[]),a])];await put('images',img);render()})),
+  h('h2',null,'Where this is used'),rel('Collections',u.collections,'collection'),rel('Boards',u.boards,'board'),rel('Research',u.research,'page'),rel('Ideas',u.ideas,'idea'),rel('Projects',u.projects,'project'),
+  Object.values(u).some(l=>l.length)?'':h('p',{class:'mute'},'Not used anywhere yet.'),
+  notes.length?h('div',{class:'list'},notes.map(n=>h('a',{href:'#/note/'+n.id},n.title||n.content.slice(0,60)))):'',
+  h('p',{class:'mute'},`Added ${fmt(img.addedAt)} · ${img.w}×${img.h} · ${size(img.bytes)}`))};
+function replaceImage(img){fileInput(async([f])=>{if(!f||!await ask('Replace the original file for this image? Details and links stay. Markup is cleared. The old file is removed unless a duplicate still uses it.','Replace',true))return;
+ try{const p=await process_(f),blobId=uid(),old=img.blobId,shared=all('images').some(i=>i.id!==img.id&&i.blobId===old);const rec={...img,blobId,hash:await hashBlob(f),w:p.w,h:p.h,bytes:f.size,type:f.type,colors:p.colors,phash:p.phash,annotations:[],updatedAt:now()};
+  await write(['blobs','thumbs','images'],t=>{t.objectStore('blobs').put({id:blobId,blob:f});t.objectStore('thumbs').put({id:blobId,blob:p.thumb});t.objectStore('images').put(rec);if(!shared){t.objectStore('blobs').delete(old);t.objectStore('thumbs').delete(old)}});S.images.set(rec.id,rec);render()}
+ catch(e){toast(e.message==='unsupported'?'That format cannot be read. The original was not changed.':e.message)}},'image/*',false)}
+
+/* ---------- annotate ---------- */
+routes.annotate=async({main,id,title,alive})=>{const img=get('images',id);if(!img)return;title('Markup');const url=await fullURL(img);if(!alive())return;let tool='pen',color='#e0483e',cur=null;const c=overlay(img);
+ const redraw=()=>{c.getContext('2d').clearRect(0,0,c.width,c.height);drawMarks(c,cur?[...img.annotations,cur]:img.annotations,c.width,c.height)};
+ const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ c.onpointerdown=e=>{if(tool==='text')return;c.setPointerCapture(e.pointerId);cur={tool,color,pts:[at(e)]}};
+ c.onclick=async e=>{if(tool!=='text')return;const p=at(e),t=await promptText('Note text');if(t){img.annotations.push({tool:'text',color,pts:[p],text:t});await put('images',img);redraw()}};
+ c.onpointermove=e=>{if(!cur)return;tool==='pen'?cur.pts.push(at(e)):cur.pts[1]=at(e);redraw()};
+ c.onpointerup=c.onpointercancel=()=>{if(!cur)return;if(cur.pts.length>1){img.annotations.push(cur);put('images',img)}cur=null;redraw()};
+ const tools=h('div',{class:'row'},['pen','arrow','circle','highlight','text'].map(t=>h('button',{class:t===tool?'on':'',onclick:e=>{tool=t;tools.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on')}},t)),h('input',{type:'color',value:color,oninput:e=>color=e.target.value}));
+ main.append(tools,h('div',{class:'hero edit'},h('img',{src:url,draggable:false}),c),h('div',{class:'row'},btn('Undo',()=>{img.annotations.pop();put('images',img);redraw()}),btn('Clear all',async()=>{if(await ask('Remove all markup from this image?','Clear',true)){img.annotations=[];await put('images',img);redraw()}}),btn('Export with markup',async()=>{try{const d=await decode((await dbGet('blobs',img.blobId)).blob),k=Math.min(1,4096/Math.max(img.w,img.h)),o=canvas(img.w*k,img.h*k),x=o.getContext('2d');x.drawImage(d.img,0,0,o.width,o.height);d.done();drawMarks(o,img.annotations,o.width,o.height);deliver(await toBlob(o),fname(img.title||'image')+' markup.jpg')}catch(e){fail(e)}})),h('p',{class:'mute'},'Markup is a separate layer. The original is never changed.'))};
+
+/* ---------- palettes, compare ---------- */
+const swatches=cols=>h('div',{class:'row'},cols.map(c=>h('button',{style:`background:${c};min-width:74px;color:#fff;text-shadow:0 0 3px #000;font:12px monospace`,'aria-label':'Copy '+c,onclick:()=>(navigator.clipboard?.writeText(c)||Promise.reject()).then(()=>toast('Copied '+c),()=>toast(c))},c)));
+async function paletteToBoard(cols){const bid=await choose('Add palette to',[...live('boards').map(b=>[b.id,b.title]),['+','＋ New board']]);if(!bid)return;let b=get('boards',bid);if(!b){const n=await promptText('Board title','Palette board');if(!n)return;b=await makeBoard(n,cfg.boardType)}const base=boardEls(b.id),y=base.reduce((m,e)=>Math.max(m,e.y+e.height),0)+20;for(let i=0;i<cols.length;i++)await addEl(b,{type:'swatch',color:cols[i],x:20+i*80,y,width:76,height:76});await put('boards',b);toast('Palette added','Open',()=>go('board/'+b.id))}
+function paletteSheet(img){sheet('Palette',swatches(img.colors),h('p',{class:'mute'},'Tap a color to copy its hex value.'),h('div',{class:'row'},btn('Save palette',async()=>{await put('palettes',{id:uid(),name:imgTitle(img),colors:img.colors,imageId:img.id});closeSheet();toast('Palette saved','View',()=>go('palettes'))},'pri'),btn('Add to board',()=>{closeSheet();paletteToBoard(img.colors)})))}
+routes.palettes=({main,title})=>{title('Palettes');const l=all('palettes');if(!l.length)return main.append(empty('Open an image and choose Palette to save one. Saved palettes stack here so you can compare them.'));
+ main.append(...l.map(p=>h('div',null,h('h2',null,p.name),swatches(p.colors),h('div',{class:'row'},btn('Add to board',()=>paletteToBoard(p.colors)),get('images',p.imageId)?btn('Source image',()=>go('image/'+p.imageId)):'',btn('Delete',async()=>{if(await ask('Delete this palette?','Delete',true)){await del('palettes',p.id);render()}},'danger')))))};
+routes.compare=async({main,id,title,alive})=>{title('Compare');const l=(id||'').split(',').map(i=>get('images',i)).filter(Boolean);const cells=[];for(const i of l){const u=await fullURL(i);cells.push(h('div',null,h('img',{src:u,onclick:()=>go('image/'+i.id)}),h('div',{class:'cap'},imgTitle(i)),h('div',{class:'row'},i.colors.slice(0,5).map(c=>h('span',{style:`background:${c};width:18px;height:18px`})))))}if(!alive())return;
+ let one=false;const g=h('div',{class:'cmp'},cells);main.append(h('div',{class:'row'},btn('Stacked / side by side',()=>{one=!one;g.style.gridTemplateColumns=one?'1fr':''}),btn('Grayscale values',()=>{g.style.filter=g.style.filter?'':'grayscale(1)'})),g)};
+/* ---------- boards ---------- */
+const boardEls=id=>all('elements').filter(e=>e.boardId===id).sort((a,b)=>a.z-b.z);
+const topZ=id=>boardEls(id).reduce((m,e)=>Math.max(m,e.z),0);
+async function makeBoard(title,type){const b={id:uid(),title,type,description:'',notes:'',tagIds:[],cols:2,gap:6,masonry:true,view:null,coverImageId:'',archived:false,trashed:0};await put('boards',b);return b}
+async function newBoard(){const o=[['free','Freeform canvas'],['grid','Organized grid']];const t=await choose('New board',cfg.boardType==='free'?o:o.reverse());if(!t)return;const n=await promptText('Board title','Untitled board');if(n===null)return;const b=await makeBoard(n||'Untitled board',t);go('board/'+b.id)}
+async function addEl(b,props){const e={id:uid(),boardId:b.id,x:0,y:0,width:160,height:90,rotation:0,z:topZ(b.id)+1,text:'',...props};await put('elements',e);return e}
+async function placeImages(b,ids,at){const base=boardEls(b.id),y0=at?at.y:base.reduce((m,e)=>Math.max(m,e.y+e.height+16),20),x0=at?at.x:20;let x=x0,y=y0,row=0,n=0;
+ for(const id of ids){const i=get('images',id);if(!i)continue;const w=160,ht=Math.round(160*i.h/i.w);await addEl(b,{type:'image',imageId:id,x:Math.round(x),y:Math.round(y),width:w,height:ht});row=Math.max(row,ht);x+=w+12;if(++n%2===0){x=x0;y+=row+12;row=0}}
+ b.coverImageId||=ids[0]||'';await put('boards',b)}
+routes.boards=({main,title,action})=>{title('Boards');action('＋',newBoard,'New board');const l=live('boards').sort((a,b)=>b.updatedAt-a.updatedAt);
+ if(!l.length)return main.append(empty('Boards hold references side by side: a free canvas like a pinned wall, or an ordered grid.',btn('Create a board',newBoard,'pri')));
+ main.append(grid(l,b=>{const cover=get('images',b.coverImageId)||get('images',boardEls(b.id).find(e=>e.imageId)?.imageId);return h('div',{class:'tile',onclick:()=>go('board/'+b.id)},cover&&!cover.trashed?thumb(cover):h('div',{style:'aspect-ratio:1'}),h('div',{class:'cap'},b.title),h('div',{class:'cap'},(b.type==='free'?'Canvas':'Grid')+' · '+fmt(b.updatedAt)))},{cols:2,gap:10}))};
+function boardMenu(b){const act=(l,f,c)=>btn(l,()=>{closeSheet();f()},c);const save=()=>later('boards',b);
+ sheet('Board',field('Title',b,'title',save),field('Description',b,'description',save,'area'),field('Notes',b,'notes',save,'area'),
+  h('p',{class:'mute'},`Created ${fmt(b.createdAt)} · Modified ${fmt(b.updatedAt)}`),
+  h('div',{class:'mute'},'Projects'),h('div',{class:'row'},live('projects').length?live('projects').map(p=>h('button',{class:'chip'+(p.boardIds?.includes(b.id)?' on':''),onclick:e=>{p.boardIds||=[];p.boardIds.includes(b.id)?p.boardIds=p.boardIds.filter(x=>x!==b.id):p.boardIds.push(b.id);put('projects',p);e.target.classList.toggle('on')}},p.title)):h('span',{class:'mute'},'No projects yet')),
+  h('div',{class:'row'},act('Tags',()=>sheet('Board tags',tagEditor(b,()=>later('boards',b)))),
+   act('Cover image',async()=>{const i=(await pickImages('Choose a cover'))[0];if(i){b.coverImageId=i;await put('boards',b);toast('Cover set')}}),
+   act('Export PNG',()=>exportBoard(b,'png')),act('Export JPEG',()=>exportBoard(b,'jpg')),act('Layered PSD for Procreate',()=>exportBoard(b,'psd')),act('Print',()=>exportBoard(b,'print')),
+   act('Board data file',()=>{const els=boardEls(b.id),imgs=[...new Set(els.map(e=>e.imageId).filter(Boolean))].map(i=>get('images',i)).filter(Boolean);exportBackup(subsetFor(imgs,{boards:[b],elements:els}),'board '+fname(b.title))}),
+   act('Duplicate',async()=>{const c={...structuredClone(b),id:uid(),title:b.title+' copy',createdAt:0};await put('boards',c);for(const e of boardEls(b.id))await put('elements',{...e,id:uid(),boardId:c.id});go('board/'+c.id)}),
+   act(b.type==='free'?'Copy as grid board':'Copy as freeform board',()=>convert(b)),
+   act('Archive',async()=>{b.archived=true;await put('boards',b);go('boards')}),act('Move to trash',async()=>{b.trashed=now();await put('boards',b);go('boards')},'danger')),
+  h('div',{class:'row'},btn('Done',()=>{closeSheet();render()},'pri')))}
+async function convert(b){const c={...structuredClone(b),id:uid(),title:b.title+(b.type==='free'?' (grid)':' (canvas)'),type:b.type==='free'?'grid':'free',view:null,createdAt:0};await put('boards',c);let els=boardEls(b.id);
+ if(b.type==='free'){els=els.sort((a,z)=>a.y-z.y||a.x-z.x);let n=0;for(const e of els)await put('elements',{...e,id:uid(),boardId:c.id,z:++n})}
+ else{let x=20,y=20,row=0,k=0,n=0;for(const e of els){const img=e.type==='image'||e.type==='swatch';const w=img?160:332,ht=img?Math.round(160*e.height/e.width):e.type==='heading'?50:90;if(!img&&k){x=20;y+=row+12;row=0;k=0}await put('elements',{...e,id:uid(),boardId:c.id,x,y,width:w,height:ht,rotation:0,z:++n});
+   if(e.caption){await addEl(c,{type:'label',text:e.caption,x,y:y+ht+2,width:w,height:24});row=Math.max(row,ht+28)}else row=Math.max(row,ht);
+   if(img&&++k<2)x+=w+12;else{x=20;y+=row+12;row=0;k=0}}}
+ go('board/'+c.id)}
+routes.board=(ctx)=>{const b=get('boards',ctx.id);if(!b)return ctx.main.append(empty('Board not found.'));ctx.title(b.title);b.viewedAt=now();write('boards',t=>t.objectStore('boards').put(b));ctx.action('•••',()=>boardMenu(b),'Board options');
+ return b.type==='grid'?gridBoard(ctx,b):freeBoard(ctx,b)};
+
+function gridBoard({main},b){let q='',editing=false;const box=h('div');const save=()=>put('boards',b);
+ const renumber=async l=>{for(let i=0;i<l.length;i++)if(l[i].z!==i+1){l[i].z=i+1;await put('elements',l[i])}await save();draw()};
+ const move=(id,to)=>{const l=boardEls(b.id),i=l.findIndex(e=>e.id===id);if(to<0||to>=l.length)return;const[e]=l.splice(i,1);l.splice(to,0,e);renumber(l)};
+ /* press the handle, drag over the destination, release */
+ const handle=id=>h('button',{'aria-label':'Drag to reorder',style:'touch-action:none;cursor:grab',onpointerdown:e=>{e.preventDefault();const t=e.target;t.setPointerCapture(e.pointerId);t.onpointermove=ev=>{if(ev.clientY>innerHeight-130)scrollBy(0,14);else if(ev.clientY<110)scrollBy(0,-14)};t.onpointerup=ev=>{t.onpointerup=t.onpointermove=null;const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-el]');if(over&&over.dataset.el!==id)move(id,boardEls(b.id).findIndex(x=>x.id===over.dataset.el))}}},'✥');
+ function draw(){const l=boardEls(b.id);const shown=q?l.filter(e=>{const i=e.imageId&&get('images',e.imageId);return match((i?imgText(i)+' ':'')+(e.text||'')+' '+(e.caption||''),q)}):l;
+  const make=e=>{const n=l.indexOf(e);const ctr=editing?h('div',{class:'row'},handle(e.id),btn('↑',()=>move(e.id,n-1)),btn('↓',()=>move(e.id,n+1)),e.type==='swatch'?'':btn(e.type==='image'?'Caption':'Edit',async()=>{const k=e.type==='image'?'caption':'text';const v=await promptText(k==='text'?'Text':'Caption',e[k],true);if(v!==null){e[k]=v;await put('elements',e);await save();draw()}}),btn('✕',async()=>{await del('elements',e.id);await save();draw()},'danger')):'';
+   let node;if(e.type==='image'){const i=get('images',e.imageId);node=!i||i.trashed?h('div',{class:'tile mute'},'Image in trash',ctr):h('div',{class:'tile'},h('div',{onclick:()=>go('image/'+i.id)},thumb(i)),e.caption?h('div',{class:'mute'},e.caption):'',ctr)}
+   else if(e.type==='swatch')node=h('div',{class:'tile'},h('div',{style:`background:${e.color};aspect-ratio:1;font:11px monospace`},e.color),ctr);
+   else node=h('div',{class:'tile wide',style:'grid-column:1/-1;background:none'},e.type==='heading'?h('h2',null,e.text):e.type==='link'&&safeURL(e.text)?h('a',{href:safeURL(e.text),target:'_blank',rel:'noopener noreferrer'},e.text):h('p',{style:'white-space:pre-wrap'},e.text),ctr);node.dataset.el=e.id;return node};
+  box.replaceChildren(shown.length?h('div',{class:b.masonry?'masonry':'grid',style:`--cols:${b.cols};--gap:${b.gap}px`},shown.map(make)):empty(l.length?'Nothing matches.':'This board is empty. Add images, a heading, or a note.'))}
+ const addText=async type=>{const v=await promptText(type==='heading'?'Section heading':'Note','',type!=='heading');if(v){await addEl(b,{type,text:v});await save();draw()}};
+ const layoutSheet=()=>{const slider=(label,key,min,max)=>h('label',{class:'f'},h('span',null,label),h('input',{type:'range',min,max,value:b[key],oninput:e=>{b[key]=+e.target.value;draw()}}));
+  const s=sheet('Layout',field('Style',{v:b.masonry?'m':'u'},'v',()=>{},'select',[['m','Masonry'],['u','Uniform grid']]),slider('Columns','cols',1,5),slider('Spacing','gap',0,24));$('select',s).onchange=e=>{b.masonry=e.target.value==='m';draw()};s.onclose2=save};
+ main.append(h('div',{class:'row'},btn('Add images',async()=>{const ids=await pickImages();if(ids.length){await placeImages(b,ids);draw()}},'pri'),btn('Heading',()=>addText('heading')),btn('Note',()=>addText('note')),btn('Arrange',e=>{editing=!editing;e.target.classList.toggle('on');draw()}),btn('Layout',layoutSheet)),
+  h('input',{type:'search',placeholder:'Filter this board',oninput:debounce(e=>{q=e.target.value;draw()})}),box);draw()}
+
+function freeBoard({main},b){const stage=h('div',{id:'stage'}),world=h('div',{id:'world'}),tools=h('div',{id:'tools',class:'row scroll'});const v=b.view?{...b.view}:{x:0,y:0,s:1};const nodes=new Map();let sel=null,drag=null;const pts=new Map();let pinch=null;
+ const saveView=debounce(()=>{b.view={...v};write('boards',t=>t.objectStore('boards').put(b))},600);
+ const touch=()=>later('boards',b);
+ function view(){world.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;cull()}
+ /* hide what is off screen; swap in the original only when a thumbnail would look soft */
+ function cull(){const W=stage.clientWidth||400,H=stage.clientHeight||700;for(const[id,n]of nodes){const e=get('elements',id),x=(e.x+e.width/2)*v.s+v.x,y=(e.y+e.height/2)*v.s+v.y,r=Math.hypot(e.width,e.height)*v.s/2+20;const out=x-r>W||y-r>H||x+r<0||y+r<0;n.style.display=out&&id!==sel?'none':'';
+   const im=n.querySelector('img');if(im&&!out&&!im.dataset.full&&e.width*v.s*devicePixelRatio>cfg.thumb*1.2){im.dataset.full=1;const i=get('images',e.imageId);io.unobserve(im);fullURL(i).then(u=>{urls.delete(im);im.src=u})}}}
+ function place(e,n){Object.assign(n.style,{left:e.x+'px',top:e.y+'px',width:e.width+'px',height:e.height+'px',transform:`rotate(${e.rotation}deg)`,zIndex:e.z-minZ+1});if(e.type==='swatch')n.style.background=e.color}
+ let minZ=0;
+ function make(e){const n=h('div',{class:'el '+e.type});n.dataset.id=e.id;
+  if(e.type==='image'){const i=get('images',e.imageId);n.append(i&&!i.trashed?thumb(i):h('span',{class:'mute'},'Image unavailable'))}
+  else if(e.type==='swatch')n.append(e.color);else if(e.type!=='divider')n.append(e.text||'');else n.style.borderTop='2px solid var(--accent)';
+  place(e,n);return n}
+ function refresh(){const l=boardEls(b.id);minZ=Math.min(0,...l.map(e=>e.z));nodes.clear();world.replaceChildren(...l.map(e=>{const n=make(e);nodes.set(e.id,n);return n}));select(nodes.has(sel)?sel:null);view();
+  stage.querySelector('.empty')?.remove();if(!nodes.size)stage.append(h('div',{class:'empty',style:'position:absolute;left:0;right:0;top:25%;pointer-events:none'},'Empty canvas. Add images or a note from the bar below. Drag to pan, pinch to zoom.'))}
+ function select(id){nodes.forEach(n=>{n.classList.remove('sel');n.querySelectorAll('.hd').forEach(x=>x.remove())});sel=id;const n=nodes.get(id);if(n){n.classList.add('sel');const k=`transform:scale(${1/v.s})`;n.append(h('div',{class:'hd','data-h':'size',style:'right:-17px;bottom:-17px;'+k},'⤡'),h('div',{class:'hd','data-h':'rot',style:'right:-17px;top:-17px;'+k},'↻'))}bar()}
+ const centre=()=>({x:Math.round((stage.clientWidth/2-v.x)/v.s-80),y:Math.round((stage.clientHeight/2-v.y)/v.s-60)});
+ async function add(type,props){const e=await addEl(b,{type,...centre(),...props});touch();sel=e.id;refresh()}
+ const addText=async(type,label,w,ht)=>{const t=await promptText(label,'',type==='note');if(t)add(type,{text:t,width:w,height:ht})};
+ async function editEl(e){if(e.type==='swatch'){const s=sheet('Color',h('input',{type:'color',value:e.color,oninput:x=>{e.color=x.target.value}}));s.onclose2=()=>{put('elements',e);refresh()};return}
+  if(e.type==='image')return go('image/'+e.imageId);if(e.type==='link'){const u=safeURL(e.text);const c=await choose(e.text,[['open','Open link'],['edit','Edit']]);if(c==='open'&&u)return open(u,'_blank','noopener');if(c!=='edit')return}
+  const t=await promptText('Edit text',e.text,true);if(t!==null){e.text=t;await put('elements',e);touch();refresh()}}
+ function bar(){const e=sel&&get('elements',sel);
+  if(e){const set=async f=>{f();await put('elements',e);touch();refresh()};tools.replaceChildren(e.type==='divider'?'':btn(e.type==='image'?'Open':'Edit',()=>editEl(e),'pri'),btn('Front',()=>set(()=>e.z=topZ(b.id)+1)),btn('Back',()=>set(()=>e.z=Math.min(...boardEls(b.id).map(x=>x.z))-1)),btn('Copy',async()=>{const c={...e,id:uid(),x:e.x+20,y:e.y+20,z:topZ(b.id)+1};await put('elements',c);sel=c.id;touch();refresh()}),btn('Straighten',()=>set(()=>e.rotation=0)),btn('Delete',async()=>{await del('elements',e.id);sel=null;touch();refresh()},'danger'),btn('Done',()=>select(null)))}
+  else tools.replaceChildren(btn('Images',async()=>{const c=centre(),ids=await pickImages();if(ids.length){await placeImages(b,ids,c);touch();refresh()}},'pri'),btn('Note',()=>addText('note','Note',200,100)),btn('Heading',()=>addText('heading','Heading',260,44)),btn('Label',()=>addText('label','Label',140,24)),btn('Color',()=>add('swatch',{color:cfg.accent,width:80,height:80})),btn('Section',async()=>{const t=await promptText('Section name');if(t!==null){await addEl(b,{type:'section',text:t,...centre(),width:340,height:260,z:Math.min(0,...boardEls(b.id).map(x=>x.z))-1});touch();refresh()}}),btn('Divider',()=>add('divider',{width:260,height:14})),btn('Link',()=>addText('link','Web address',220,60)),btn('−',()=>zoom(.8)),btn('+',()=>zoom(1.25)),btn('Fit',fit))}
+ function zoom(f,cx=stage.clientWidth/2,cy=stage.clientHeight/2){const s=Math.min(5,Math.max(.08,v.s*f));f=s/v.s;v.x=cx-(cx-v.x)*f;v.y=cy-(cy-v.y)*f;v.s=s;view();nodes.get(sel)?.querySelectorAll('.hd').forEach(x=>x.style.transform=`scale(${1/v.s})`);saveView()}
+ function fit(){const l=boardEls(b.id);if(!l.length){Object.assign(v,{x:0,y:0,s:1});return view()}const bx=bounds(l);const W=stage.clientWidth,H=stage.clientHeight-60;v.s=Math.max(.08,Math.min(1.5,W/bx.w,H/bx.h));v.x=(W-bx.w*v.s)/2-bx.x*v.s;v.y=(H-bx.h*v.s)/2-bx.y*v.s;view();saveView()}
+ const local=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ stage.onpointerdown=ev=>{if(ev.target.closest('#tools'))return;try{stage.setPointerCapture(ev.pointerId)}catch{}const p=local(ev);pts.set(ev.pointerId,p);
+  if(pts.size===2){commit();drag=null;const[a,c]=[...pts.values()];pinch={d:Math.hypot(a.x-c.x,a.y-c.y)||1,mx:(a.x+c.x)/2,my:(a.y+c.y)/2};return}
+  const hd=ev.target.closest('.hd'),n=ev.target.closest('.el');
+  /* tap selects; an unselected section or image is draggable straight away */
+  if(n){const id=n.dataset.id,e=get('elements',id);if(sel!==id)select(id);drag={mode:hd?hd.dataset.h:'move',e,n:nodes.get(id),p,o:{...e},moved:false};
+   if(drag.mode==='rot'){const cx=(e.x+e.width/2)*v.s+v.x,cy=(e.y+e.height/2)*v.s+v.y;drag.c={x:cx,y:cy};drag.a=Math.atan2(p.y-cy,p.x-cx)}}
+  else drag={mode:'pan',p,o:{...v},moved:false}};
+ stage.onpointermove=ev=>{if(!pts.has(ev.pointerId))return;const p=local(ev);pts.set(ev.pointerId,p);
+  if(pinch&&pts.size>=2){const[a,c]=[...pts.values()],d=Math.hypot(a.x-c.x,a.y-c.y)||1,mx=(a.x+c.x)/2,my=(a.y+c.y)/2;v.x+=mx-pinch.mx;v.y+=my-pinch.my;zoom(d/pinch.d,mx,my);pinch={d,mx,my};return}
+  if(!drag)return;const dx=p.x-drag.p.x,dy=p.y-drag.p.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;drag.moved=true;const{e,o,n}=drag;
+  if(drag.mode==='pan'){v.x=o.x+dx;v.y=o.y+dy;return view()}
+  if(drag.mode==='move'){e.x=Math.round(o.x+dx/v.s);e.y=Math.round(o.y+dy/v.s)}
+  else if(drag.mode==='size'){const a=-o.rotation*Math.PI/180,lx=(dx*Math.cos(a)-dy*Math.sin(a))/v.s,ly=(dx*Math.sin(a)+dy*Math.cos(a))/v.s;e.width=Math.max(30,Math.round(o.width+lx));e.height=e.type==='image'?Math.round(e.width*o.height/o.width):Math.max(14,Math.round(o.height+ly))}
+  else{let r=o.rotation+(Math.atan2(p.y-drag.c.y,p.x-drag.c.x)-drag.a)*180/Math.PI;const near=Math.round(r/90)*90;if(Math.abs(r-near)<4)r=near;e.rotation=Math.round(r)}
+  place(e,n)};
+ function commit(){if(drag?.moved&&drag.mode!=='pan'){put('elements',drag.e);touch()}}
+ stage.onpointerup=stage.onpointercancel=ev=>{pts.delete(ev.pointerId);if(pinch){if(pts.size<2){pinch=null;saveView()}return}
+  if(drag){if(drag.mode==='pan'){drag.moved?saveView():select(null)}else commit();drag=null}};
+ stage.onwheel=e=>{e.preventDefault();const p=local(e);zoom(e.deltaY<0?1.1:.9,p.x,p.y)};
+ stage.ondragover=e=>e.preventDefault();stage.ondrop=async e=>{e.preventDefault();e.stopPropagation();const p=local(e),a=await importFiles([...e.dataTransfer.files]);if(a.length){await placeImages(b,a.map(x=>x.id),{x:(p.x-v.x)/v.s,y:(p.y-v.y)/v.s});refresh()}};
+ stage.append(world,tools);main.append(stage);requestAnimationFrame(()=>{refresh();if(!b.view)fit()})}
+
+/* ---------- board export ---------- */
+function layout(b){const els=boardEls(b.id).filter(e=>e.type!=='image'||(get('images',e.imageId)&&!get('images',e.imageId).trashed));
+ if(b.type==='free')return els;
+ const W=1000,g=b.gap*2,cw=(W-g*(b.cols-1))/b.cols,m=canvas(1,1).getContext('2d');let cols=Array(b.cols).fill(0),out=[],rowY=0,k=0,n=0;
+ for(const e of els){if(e.type==='image'||e.type==='swatch'){const i=get('images',e.imageId),ht=e.type==='swatch'?cw:b.masonry?cw*i.h/i.w:cw;let c,y;
+     if(b.masonry){c=cols.indexOf(Math.min(...cols));y=cols[c]}else{if(k===0)rowY=Math.max(...cols);c=k;y=rowY;k=(k+1)%b.cols}
+     out.push({...e,x:c*(cw+g),y,width:cw,height:ht,rotation:0,z:++n});let end=y+ht;
+     if(e.caption){m.font='15px sans-serif';const cap=wrap(m,e.caption,cw-16).length*22+16;out.push({type:'note',plain:true,text:e.caption,x:c*(cw+g),y:end,width:cw,height:cap,rotation:0,z:++n});end+=cap}
+     cols[c]=end+g}
+   else{const head=e.type==='heading';m.font=head?'30px serif':'15px sans-serif';const ht=wrap(m,e.text,W-16).length*(head?36:22)+20,y=Math.max(...cols);out.push({...e,plain:!head,x:0,y,width:W,height:ht,rotation:0,z:++n});cols=cols.map(()=>y+ht+g);k=0}}
+ return out}
+function wrap(x,text,max){const out=[];for(const para of String(text||'').split('\n')){let line='';for(let w of para.split(' ')){while(x.measureText(w).width>max&&w.length>1){let k=w.length;while(k>1&&x.measureText(w.slice(0,k)).width>max)k--;if(line){out.push(line);line=''}out.push(w.slice(0,k));w=w.slice(k)}const t=line?line+' '+w:w;if(x.measureText(t).width>max&&line){out.push(line);line=w}else line=t}out.push(line)}return out}
+async function paintEl(x,e){const w=e.width,ht=e.height,text=(font,color,pad,lh)=>{x.font=font;x.fillStyle=color;x.textBaseline='top';wrap(x,e.text,w-pad*2).forEach((l,i)=>{if(pad+i*lh<ht)x.fillText(l,pad,pad+i*lh)})};
+ const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),fg=css('--text'),ac=css('--accent');
+ if(e.type==='image'){const i=get('images',e.imageId),r=await dbGet('blobs',i.blobId);if(!r)throw Error('Missing original for '+imgTitle(i));const d=await decode(r.blob);const iw=d.img.naturalWidth,ih=d.img.naturalHeight,k=Math.max(w/iw,ht/ih),sw=w/k,sh=ht/k;x.drawImage(d.img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,ht);d.done()}
+ else if(e.type==='swatch'){x.fillStyle=e.color;x.fillRect(0,0,w,ht);x.font='11px monospace';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=3;x.textBaseline='bottom';x.fillText(e.color,4,ht-4);x.shadowBlur=0}
+ else if(e.type==='divider'){x.fillStyle=ac;x.fillRect(0,0,w,2)}
+ else if(e.type==='section'){x.strokeStyle=css('--mute');x.strokeRect(.5,.5,w-1,ht-1);text('17px serif',css('--mute'),8,22)}
+ else if(e.type==='heading')text('30px serif',fg,0,35);
+ else if(e.type==='label'){text('12px sans-serif',fg,0,18);x.fillStyle=ac;x.fillRect(0,ht-1,w,1)}
+ else{if(e.type==='note'&&!e.plain){x.fillStyle=css('--panel');x.fillRect(0,0,w,ht)}text('15px sans-serif',e.type==='link'?ac:fg,8,22)}}
+function bounds(l,m=24){const pts=l.flatMap(e=>{const a=e.rotation*Math.PI/180,cx=e.x+e.width/2,cy=e.y+e.height/2;return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const dx=i*e.width/2,dy=j*e.height/2;return[cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a)]})});
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return{x:Math.min(...xs)-m,y:Math.min(...ys)-m,w:Math.max(...xs)-Math.min(...xs)+2*m,h:Math.max(...ys)-Math.min(...ys)+2*m}}
+async function paintAt(x,e,bx,s){x.save();x.scale(s,s);x.translate(e.x+e.width/2-bx.x,e.y+e.height/2-bx.y);x.rotate(e.rotation*Math.PI/180);x.translate(-e.width/2,-e.height/2);x.beginPath();x.rect(0,0,e.width,e.height);x.clip();await paintEl(x,e);x.restore()}
+async function exportBoard(b,kind){await flush();const l=layout(b).sort((a,z)=>a.z-z.z);if(!l.length)return toast('This board is empty.');
+ const bx=bounds(l),psd=kind==='psd';if(psd&&l.length>60)return toast('Layered PSD is limited to 60 items on a phone. Use PNG, or split the board.');
+ /* iOS canvases top out near 16 megapixels; PSD layers are held uncompressed, so smaller */
+ const s=Math.min(psd?3:4,(psd?2600:4096)/Math.max(bx.w,bx.h),Math.sqrt((psd?5e6:15e6)/(bx.w*bx.h)));
+ try{busy('Rendering board…',0,l.length);const c=canvas(bx.w*s,bx.h*s),x=c.getContext('2d',{willReadFrequently:psd});const bg=getComputedStyle(document.body).backgroundColor;x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);
+  const layers=[];if(psd)layers.push({name:'Background',x:0,y:0,data:x.getImageData(0,0,c.width,c.height)});let n=0,total=0;
+  for(const e of l){await paintAt(x,e,bx,s);if(psd){const eb=bounds([e],0),lx=Math.max(0,Math.floor((eb.x-bx.x)*s)),ly=Math.max(0,Math.floor((eb.y-bx.y)*s)),lw=Math.max(1,Math.min(c.width-lx,Math.ceil(eb.w*s)+1)),lh=Math.max(1,Math.min(c.height-ly,Math.ceil(eb.h*s)+1));
+     total+=lw*lh*4;if(total>2.5e8)throw Error('Too large for a layered PSD on this device. Export PNG instead.');const lc=canvas(c.width,c.height),y=lc.getContext('2d',{willReadFrequently:true});await paintAt(y,e,bx,s);layers.push({name:e.type==='image'?imgTitle(get('images',e.imageId)):(e.text||e.type),x:lx,y:ly,data:y.getImageData(lx,ly,lw,lh)});lc.width=lc.height=1}
+   busy('Rendering board…',++n,l.length);await paint()}
+  if(psd){const out=makePSD(c.width,c.height,layers,x.getImageData(0,0,c.width,c.height));busy();return deliver(out,fname(b.title)+'.psd','In Procreate, tap Import and pick this file. Each item is its own layer.')}
+  const blob=await toBlob(c,kind==='jpg'?'image/jpeg':'image/png',.93);busy();
+  if(kind==='print'){const u=URL.createObjectURL(blob);const s2=sheet('Print',h('div',{class:'row'},btn('Print this board',()=>{const img=h('img',{src:u,style:'max-width:100%;max-height:100vh'}),w=h('div',{id:'printarea'},img);document.body.append(w);document.body.classList.add('printing');addEventListener('afterprint',()=>{w.remove();document.body.classList.remove('printing')},{once:true});img.decode().then(()=>print())},'pri')),h('img',{src:u,style:'width:100%'}));s2.onclose2=()=>setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+  deliver(blob,fname(b.title)+'.'+kind)}catch(e){busy();fail(e)}}
+/* layered, uncompressed PSD */
+function makePSD(W,H,layers,flat){const be=(n,v)=>{const a=new Uint8Array(n),d=new DataView(a.buffer);n===2?d.setInt16(0,v):d.setInt32(0,v);return a},s=t=>new TextEncoder().encode(t);
+ const plane=(d,c)=>{const n=d.width*d.height,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=d.data[i*4+c];return a};
+ const recs=[],pix=[];for(const L of layers){const{width:w,height:ht}=L.data,len=w*ht+2;const nm=s(L.name.replace(/[^\x20-\x7e]/g,'').slice(0,31)||'Layer');const pl=Math.ceil((nm.length+1)/4)*4,pn=new Uint8Array(pl);pn[0]=nm.length;pn.set(nm,1);
+  recs.push(be(4,L.y),be(4,L.x),be(4,L.y+ht),be(4,L.x+w),be(2,4));for(const id of[-1,0,1,2])recs.push(be(2,id),be(4,len));recs.push(s('8BIMnorm'),new Uint8Array([255,0,0,0]),be(4,8+pl),be(4,0),be(4,0),pn);
+  for(const c of[3,0,1,2])pix.push(be(2,0),plane(L.data,c))}
+ const info=[be(2,layers.length),...recs,...pix];let il=info.reduce((a,p)=>a+p.length,0);if(il%2){info.push(new Uint8Array(1));il++}
+ return new Blob([s('8BPS'),be(2,1),new Uint8Array(6),be(2,3),be(4,H),be(4,W),be(2,8),be(2,3),be(4,0),be(4,0),be(4,il+8),be(4,il),...info,be(4,0),be(2,0),plane(flat,0),plane(flat,1),plane(flat,2)],{type:'image/vnd.adobe.photoshop'})}
+/* ---------- research, artists, ideas, projects, collections ---------- */
+const STATUSES=['Initial Thought','Developing','Researching','Sketching','Refining','Completed','Archived'];
+const BRIEF=[['subject','Main subject'],['secondary','Secondary elements'],['theme','Theme'],['symbolism','Symbolism'],['composition','Composition'],['lighting','Lighting'],['style','Style'],['mood','Mood'],['tone','Color or tonal direction'],['notes','Personal notes'],['variations','Potential variations']];
+const KINDS={
+ research:{one:'page',label:'Research',blurb:'Collect history, symbolism, sources and reference images on a subject.',fields:[['overview','Overview'],['background','Background'],['history','Historical context'],['symbolism','Symbolism'],['figures','Important figures or artists'],['notes','Personal notes']],images:[['imageIds','Reference images']],links:[['boardIds','boards','Boards'],['ideaIds','ideas','Ideas'],['projectIds','projects','Projects'],['relatedIds','research','Related pages']]},
+ artists:{one:'artist',label:'Artists',blurb:'Keep a directory of the people whose work shapes yours.',fields:[['biography','Biography'],['website','Website','url'],['social','Social media links (one per line)'],['medium','Medium','text'],['style','Artistic style','text'],['period','Historical period','text'],['notes','Personal notes']],images:[['imageIds','Artwork and references']],links:[['boardIds','boards','Boards']]},
+ ideas:{one:'idea',label:'Ideas',blurb:'Capture a thought, then grow it into a concept brief.',fields:BRIEF,images:[['imageIds','Reference images']],links:[['researchIds','research','Research pages'],['boardIds','boards','Boards']]},
+ projects:{one:'project',label:'Projects',blurb:'Gather boards, ideas, research and artwork around a longer effort.',fields:[['description','Description']],images:[['imageIds','Reference images'],['sketchIds','Sketches'],['finalIds','Finished artwork']],links:[['ideaIds','ideas','Ideas'],['boardIds','boards','Boards'],['researchIds','research','Research pages']]},
+ collections:{one:'collection',label:'Collections',blurb:'Folders for references. Put one inside another to nest them.',fields:[['description','Description']],images:[['imageIds','Images']],links:[]}};
+function blank(k,title){const r={id:uid(),title,imageIds:[],tagIds:[],favorite:false,archived:false,trashed:0};if(k==='ideas')r.status=STATUSES[0];if(k==='projects'){r.status=cfg.stages[0];r.startDate=new Date().toLocaleDateString('en-CA');r.log=[]}if(k==='research'){r.sections=[];r.sources=[];r.quotes=[];r.refs=[]}return r}
+async function create(k,extra={},title){const t=title??await promptText(k==='artists'?'Artist name':'Title');if(!t)return;const r={...blank(k,t),...extra};await put(k,r);go(KINDS[k].one+'/'+r.id);return r}
+async function ideaFrom(ids){const imgs=ids.map(i=>get('images',i));const t=await promptText('Name this concept',imgs.length===1&&imgs[0].title?'Study from '+imgs[0].title:'New concept');if(t)await create('ideas',{imageIds:ids},t)}
+const listState={};
+function listView(k){return({main,title,action})=>{const K=KINDS[k],st=listState[k]||={q:'',medium:'',style:'',status:'',fav:false,tag:''};title(K.label);action('＋',()=>create(k),'New '+K.one);
+ const box=h('div');
+ const draw=()=>{const l=live(k).filter(r=>match([r.title,...K.fields.map(f=>r[f[0]]),...(r.tagIds||[]).map(tagName)].join(' '),st.q)&&(!st.medium||r.medium===st.medium)&&(!st.style||r.style===st.style)&&(!st.status||r.status===st.status)&&(!st.fav||r.favorite)&&(!st.tag||r.tagIds?.includes(st.tag)));
+  l.sort(k==='artists'||k==='collections'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.updatedAt-a.updatedAt);
+  const row=(r,depth=0)=>{const i=get('images',r.profileImageId||r.coverImageId||r.imageIds?.find(x=>get('images',x)));return h('a',{href:`#/${K.one}/${r.id}`,style:`padding-left:${depth*22}px`},i&&!i.trashed?thumb(i):'',h('span',{class:'grow'},h('div',null,(r.favorite?'★ ':'')+r.title),h('div',{class:'mute'},[r.status,r.medium,k==='collections'?`${r.imageIds.length} images`:'',k==='research'?fmt(r.updatedAt):''].filter(Boolean).join(' · ')),k==='projects'?h('div',{class:'stage'},h('i',{style:`width:${Math.round((cfg.stages.indexOf(r.status)+1)/cfg.stages.length*100)}%`})):''))};
+  let rows=l.map(r=>row(r));
+  if(k==='collections'&&!st.q){rows=[];const seen=new Set();const walk=(p,d)=>l.filter(r=>(l.some(x=>x.id===r.parentId)?r.parentId:'')===p&&!seen.has(r.id)).forEach(r=>{seen.add(r.id);rows.push(row(r,d));walk(r.id,d+1)});walk('',0)}
+  box.replaceChildren(rows.length?h('div',{class:'list'},rows):empty(live(k).length?'Nothing matches.':K.blurb,live(k).length?'':btn('Create one',()=>create(k),'pri')))};
+ const sel=(key,label,vals)=>h('select',{class:'grow',onchange:e=>{st[key]=e.target.value;draw()}},h('option',{value:''},label),vals.map(([v,l])=>h('option',{value:v,selected:st[key]===v},l)));
+ const uniq=key=>[...new Set(live(k).map(r=>r[key]).filter(Boolean))].map(v=>[v,v]);
+ if(k==='ideas')main.append(h('div',{class:'row'},btn('Concept generator',()=>go('generator'),'pri'),btn('Start from references',async()=>{const ids=await pickImages('Pick one or more references');if(ids.length)ideaFrom(ids)})));
+ main.append(h('input',{type:'search',placeholder:'Search '+K.label.toLowerCase(),value:st.q,oninput:debounce(e=>{st.q=e.target.value;draw()})}),h('div',{class:'row'},
+  k==='artists'?[sel('medium','Any medium',uniq('medium')),sel('style','Any style',uniq('style')),sel('tag','Any tag',all('tags').map(t=>[t.id,t.name]))]:'',
+  k==='ideas'?sel('status','Any status',STATUSES.map(s=>[s,s])):'',k==='projects'?sel('status','Any stage',cfg.stages.map(s=>[s,s])):'',
+  k==='artists'||k==='ideas'?h('button',{class:st.fav?'on':'','aria-label':'Favorites only',onclick:e=>{st.fav=!st.fav;e.target.classList.toggle('on');draw()}},'★'):''),box);draw()}}
+function detail(k){return({main,id,title,action})=>{const K=KINDS[k],r=get(k,id);if(!r){title(K.label);return main.append(empty('Not found.'))}
+ title(r.title);r.viewedAt=now();write(k,t=>t.objectStore(k).put(r));const save=()=>later(k,r),commit=async()=>{await put(k,r);const y=scrollY;await render();scrollTo(0,y)};
+ action(r.favorite?'★':'☆',()=>{r.favorite=!r.favorite;commit()},'Favorite');
+ main.append(field(k==='artists'?'Name':'Title',r,'title',save));
+ if(k==='ideas')main.append(field('Status',r,'status',save,'select',STATUSES.map(s=>[s,s])));
+ if(k==='projects'){const n=cfg.stages.indexOf(r.status);main.append(h('div',{class:'stage'},h('i',{style:`width:${(n+1)/cfg.stages.length*100}%`})),h('div',{class:'row scroll'},cfg.stages.map((s,i)=>h('button',{class:'chip'+(s===r.status?' on':''),onclick:()=>{r.status=s;r.history=[...(r.history||[]),{stage:s,at:now()}];commit()}},`${i<n?'✓ ':''}${s}`))),field('Start date',r,'startDate',save,'date'),field('Target date (optional)',r,'targetDate',save,'date'))}
+ if(k==='collections'){const inside=(x,seen=new Set())=>x&&!seen.has(x.id)&&(seen.add(x.id),x.parentId===r.id||inside(get(k,x.parentId),seen));main.append(field('Inside folder',r,'parentId',save,'select',[['','— top level —'],...live(k).filter(c=>c.id!==r.id&&!inside(c)).map(c=>[c.id,c.title])]))}
+ if(k==='artists'||k==='projects'||k==='collections'){const key=k==='artists'?'profileImageId':'coverImageId',i=get('images',r[key]);main.append(h('div',{class:'row'},i&&!i.trashed?h('div',{style:'width:90px'},thumb(i)):'',btn(k==='artists'?'Profile image':'Cover image',async()=>{const p=(await pickImages('Choose one image'))[0];if(p){r[key]=p;commit()}})))}
+ const site=k==='artists'?[r.website,...String(r.social||'').split('\n')].map(safeURL).filter(Boolean):[];
+ if(site.length)main.append(h('div',null,site.map(u=>h('p',null,h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},u)))));
+ main.append(...K.fields.map(([key,label,type])=>field(label,r,key,save,type||'area')));
+ if(k==='research')researchExtras(main,r,save,commit);
+ if(k!=='collections')main.append(tagEditor(r,save));
+ if(k==='ideas')main.append(h('h2',null,'Develop it'),ideaPrompts(r),cfg.ai?btn('AI: expand this idea',()=>aiIdea(r)):'');
+ for(const[key,label]of K.images){const linked=k==='artists'?live('images').filter(i=>i.artistIds?.includes(r.id)).map(i=>i.id):[];const ids=[...new Set([...(r[key]||[]),...linked])].filter(x=>get('images',x)&&!get('images',x).trashed);
+  main.append(h('h2',null,label),ids.length?grid(ids.map(x=>get('images',x)),i=>h('div',null,tile(i),r[key]?.includes(i.id)?h('button',{class:'chip',onclick:()=>{r[key]=r[key].filter(x=>x!==i.id);commit()}},'Remove'):''),{cols:3}):'',h('div',{class:'row'},btn('＋ Add images',async()=>{const p=await pickImages('Add to '+label.toLowerCase(),r[key]||[]);if(p.length){r[key]=[...new Set([...(r[key]||[]),...p])];commit()}})))}
+ for(const[key,store,label]of K.links){r[key]||=[];const path=store==='boards'?'board':KINDS[store].one;
+  main.append(h('h2',null,label),h('div',{class:'list'},r[key].map(x=>get(store,x)).filter(x=>x&&!x.trashed).map(x=>h('div',{class:'item'},h('a',{class:'grow',href:`#/${path}/${x.id}`},x.title),h('button',{'aria-label':'Unlink',onclick:()=>{r[key]=r[key].filter(y=>y!==x.id);commit()}},'✕')))),
+   h('div',{class:'row'},btn('＋ Link',async()=>{const v=await choose('Link '+label.toLowerCase(),[...live(store).filter(x=>x.id!==r.id&&!r[key].includes(x.id)).map(x=>[x.id,x.title]),['+','＋ New']]);if(!v)return;let x=get(store,v);if(!x){const t=await promptText('Title');if(!t)return;x=store==='boards'?await makeBoard(t,cfg.boardType):blank(store,t);if(store!=='boards')await put(store,x)}r[key].push(x.id);commit()})))}
+ /* links made from the other side */
+ const back=Object.entries(KINDS).flatMap(([s,d])=>d.links.filter(l=>l[1]===k).flatMap(([key])=>live(s).filter(x=>x[key]?.includes(r.id)).map(x=>[d.one,x])));
+ if(back.length)main.append(h('h2',null,'Linked from'),h('div',{class:'list'},back.map(([p,x])=>h('a',{href:`#/${p}/${x.id}`},x.title))));
+ if(k==='projects'){r.log||=[];const t=h('textarea',{placeholder:'What moved forward today?'});const hist=[...r.log.map(e=>({at:e.at,t:e.text})),...(r.history||[]).map(e=>({at:e.at,t:'Stage: '+e.stage}))].sort((a,b)=>b.at-a.at);
+  main.append(h('h2',null,'Progress timeline'),t,h('div',{class:'row'},btn('Add progress note',()=>{if(t.value.trim()){r.log.push({at:now(),text:t.value.trim()});commit()}})),h('div',{class:'list'},hist.map(e=>h('div',{class:'item'},h('span',{class:'mute'},fmt(e.at)),h('span',{class:'grow',style:'white-space:pre-wrap'},e.t)))))}
+ const notes=live('notes').filter(n=>n.relatedId===r.id);if(notes.length)main.append(h('h2',null,'Notes'),h('div',{class:'list'},notes.map(n=>h('a',{href:'#/note/'+n.id},n.title||n.content.slice(0,60)))));
+ main.append(h('h2',null,'Manage'),h('div',{class:'row'},
+  k==='research'?btn('Turn into an idea',()=>create('ideas',{researchIds:[r.id],imageIds:[...r.imageIds],symbolism:r.symbolism||'',notes:r.overview||'',tagIds:[...r.tagIds]},r.title),'pri'):'',
+  k==='research'||k==='projects'?btn('Export as web page',()=>exportPage(k,r)):'',
+  btn('Archive',()=>{r.archived=true;put(k,r).then(()=>history.back())}),btn('Move to trash',()=>{r.trashed=now();put(k,r).then(()=>history.back())},'danger')))}}
+function researchExtras(main,r,save,commit){r.sections||=[];r.sources||=[];r.quotes||=[];r.refs||=[];
+ const swap=(a,i,j)=>{if(a[j]){[a[i],a[j]]=[a[j],a[i]];commit()}};
+ const block=(label,arr,fields,fresh)=>{main.append(h('h2',null,label),...arr.map((s,i)=>h('div',{style:'border-left:2px solid var(--line);padding-left:8px;margin-bottom:12px'},fields.map(([key,l,type])=>field(l,s,key,save,type)),safeURL(s.url)?h('a',{href:safeURL(s.url),target:'_blank',rel:'noopener noreferrer'},'Open link'):'',h('div',{class:'row'},btn('↑',()=>swap(arr,i,i-1)),btn('↓',()=>swap(arr,i,i+1)),btn('Remove',async()=>{if(await ask('Remove this entry?','Remove',true)){arr.splice(i,1);commit()}},'danger')))),h('div',{class:'row'},btn('＋ Add',()=>{arr.push({...fresh});commit()})))};
+ block('Your own sections',r.sections,[['title','Heading'],['body','Text','area']],{title:'',body:''});block('Source links',r.sources,[['title','Name'],['url','Address']],{title:'',url:''});block('Quotations',r.quotes,[['text','Quotation','area'],['by','Attribution (who, where)']],{text:'',by:''});block('Important references',r.refs,[['title','Reference']],{title:''})}
+async function exportPage(k,r){try{await flush();busy('Building page…');const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const sec=(t,v)=>v?`<h2>${esc(t)}</h2><p style="white-space:pre-wrap">${esc(v)}</p>`:'';
+  let out=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(r.title)}</title><body style="font-family:Georgia,serif;max-width:700px;margin:auto;padding:16px"><h1>${esc(r.title)}</h1>`;
+  if(r.status)out+=`<p>${esc([r.status,r.startDate,r.targetDate].filter(Boolean).join(' · '))}</p>`;for(const[key,l]of KINDS[k].fields)out+=sec(l,r[key]);for(const s of r.sections||[])out+=sec(s.title||'Notes',s.body);for(const q of r.quotes||[])out+=`<blockquote>${esc(q.text)}<br>— ${esc(q.by)}</blockquote>`;
+  for(const s of r.sources||[])out+=`<p>${esc(s.title)} <a href="${esc(safeURL(s.url))}">${esc(s.url)}</a></p>`;for(const s of r.refs||[])out+=`<p>• ${esc(s.title)}</p>`;for(const e of r.log||[])out+=sec(fmt(e.at),e.text);
+  for(const[key,store,l]of KINDS[k].links){const n=(r[key]||[]).map(x=>get(store,x)?.title).filter(Boolean);if(n.length)out+=sec(l,n.join('\n'))}
+  for(const[key,l]of KINDS[k].images){const ids=(r[key]||[]).filter(x=>get('images',x));if(ids.length)out+=`<h2>${esc(l)}</h2>`;for(const x of ids){const i=get('images',x),b=await dbGet('blobs',i.blobId);if(!b)continue;const u=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b.blob)});out+=`<figure><img src="${u}" style="max-width:100%"><figcaption>${esc(imgTitle(i))} ${esc(i.creator)}</figcaption></figure>`}}
+  busy();deliver(new Blob([out],{type:'text/html'}),fname(r.title)+'.html')}catch(e){busy();fail(e)}}
+for(const k in KINDS){routes[k]=listView(k);routes[KINDS[k].one]=detail(k)}
+
+/* ---------- quick notes ---------- */
+async function newNote(){const t=await promptText('Quick note','',true);if(t){await put('notes',{id:uid(),title:'',content:t,tagIds:[],relatedType:'',relatedId:'',archived:false,trashed:0});toast('Note saved','Open',()=>go('notes'));if(location.hash==='#/notes')render()}}
+routes.notes=({main,title,action})=>{title('Notes');action('＋',newNote,'New note');const l=live('notes').sort((a,b)=>b.updatedAt-a.updatedAt);let un=false;const box=h('div',{class:'list'});
+ const draw=()=>box.replaceChildren(...l.filter(n=>!un||!n.relatedId).map(n=>h('a',{href:'#/note/'+n.id},h('span',{class:'grow'},n.title||n.content.slice(0,90)),h('span',{class:'mute'},n.relatedId?n.relatedType:'unsorted'))));
+ if(!l.length)return main.append(empty('Catch a thought before it goes.',btn('Write a note',newNote,'pri')));main.append(h('div',{class:'row'},btn('Unsorted only',e=>{un=!un;e.target.classList.toggle('on');draw()})),box);draw()};
+routes.note=({main,id,title})=>{const n=get('notes',id);title('Note');if(!n)return main.append(empty('Not found.'));const save=()=>later('notes',n);
+ const rel=n.relatedId&&get(n.relatedType+'s',n.relatedId);
+ main.append(field('Title',n,'title',save),field('Note',n,'content',save,'area'),tagEditor(n,save),h('p',null,rel?h('a',{href:`#/${n.relatedType}/${n.relatedId}`},`Linked to ${n.relatedType}: ${rel.title||'Untitled'}`):h('span',{class:'mute'},'Not linked')),
+  h('div',{class:'row'},btn('Link to…',async()=>{const t=await choose('Link to',[['image','An image'],['board','A board'],['project','A project'],['none','Nothing']]);if(!t)return;let x='';if(t==='image')x=(await pickImages('Pick the image'))[0];else if(t!=='none')x=await choose('Which one?',live(t+'s').map(r=>[r.id,r.title]));if(t!=='none'&&!x)return;n.relatedType=t==='none'?'':t;n.relatedId=x||'';await put('notes',n);render()}),
+   btn('Turn into an idea',()=>create('ideas',{notes:n.content,tagIds:[...n.tagIds],imageIds:n.relatedType==='image'?[n.relatedId]:[]},n.title||n.content.slice(0,40))),
+   btn('Move to trash',async()=>{n.trashed=now();await put('notes',n);history.back()},'danger')))};
+
+/* ---------- concept generator ---------- */
+const GEN={subject:['Subject','Portrait,Figure,Animal,Skull,Angel,Demon,Saint,Mythological character,Pinup,Creature,Flower,Architectural element'],theme:['Theme','Death,Rebirth,Devotion,Decay,Protection,Beauty,Grief,Transformation,Conflict,Mortality'],secondary:['Objects and props','Candles,Swords,Flowers,Mirrors,Crowns,Drapery,Chains,Jewelry,Religious objects,Masks,Antique objects'],composition:['Composition','Symmetrical,Asymmetrical,Portrait-oriented,Three-quarter view,Close-up,Full figure,Layered composition,Circular composition,Dynamic diagonal'],style:['Visual treatment','Black and grey realism,Illustrative realism,Classical,Baroque-inspired,Gothic,Etching-inspired,Dramatic chiaroscuro,Sculptural,Ornamental']};
+const pool=k=>[...GEN[k][1].split(','),...(cfg.custom[k]||[])];
+const combo={},locks=new Set();
+routes.generator=({main,title})=>{title('Concept generator');const box=h('div');
+ const roll=k=>{const p=pool(k).filter(x=>x!==combo[k]);combo[k]=pick(p.length?p:pool(k))};
+ for(const k in GEN)if(!combo[k])roll(k);
+ const draw=()=>box.replaceChildren(...Object.keys(GEN).map(k=>h('div',{class:'row',style:'border-bottom:1px solid var(--line);padding-bottom:6px'},h('div',{class:'grow'},h('div',{class:'mute'},GEN[k][0]),h('h3',{style:'font-size:18px'},combo[k])),h('button',{class:locks.has(k)?'on':'','aria-label':'Lock '+k,onclick:()=>{locks.has(k)?locks.delete(k):locks.add(k);draw()}},locks.has(k)?'Locked':'Lock'),h('button',{'aria-label':'Reroll '+k,onclick:()=>{roll(k);draw()}},'↻'),h('button',{'aria-label':'Custom entries for '+k,onclick:async()=>{const v=await promptText(`Your own ${GEN[k][0].toLowerCase()} entries, one per line`,(cfg.custom[k]||[]).join('\n'),true);if(v!==null){cfg.custom[k]=v.split('\n').map(s=>s.trim()).filter(Boolean);await saveCfg()}}},'✎'))));
+ const name=()=>`${combo.subject} of ${combo.theme.toLowerCase()} with ${combo.secondary.toLowerCase()}`;
+ const keep=async(fav,open)=>{const r={...blank('ideas',name()),...combo,favorite:fav};await put('ideas',r);open?go('idea/'+r.id):toast('Idea saved','Open',()=>go('idea/'+r.id))};
+ main.append(box,h('div',{class:'row'},btn('Generate',()=>{for(const k in GEN)if(!locks.has(k))roll(k);draw()},'pri'),btn('Save',()=>keep(false)),btn('Save ★',()=>keep(true)),btn('Make a full brief',()=>keep(false,true))));draw()};
+/* offline prompts built from the brief and the tags/categories on its references */
+function ideaPrompts(r){const imgs=(r.imageIds||[]).map(i=>get('images',i)).filter(i=>i&&!i.trashed);const tags=[...new Set(imgs.flatMap(i=>i.tagIds).map(tagName).filter(Boolean))],cats=[...new Set(imgs.map(i=>catName(i.categoryId)).filter(Boolean))];const box=h('div');
+ const make=()=>{const other=k=>pick(pool(k).filter(x=>x!==r[k])).toLowerCase();const shuffle=a=>a.sort(()=>Math.random()-.5);
+  const p=[`Composition: rebuild it as ${other('composition')}. What has to change?`,`Lighting: try one hard side light, then light from below. Which serves ${(r.theme||'the mood').toLowerCase()}?`,`Contrast: set ${(r.subject||'the main subject').toLowerCase()} against ${other('secondary')}.`,`Variation: keep the subject and change the theme to ${other('theme')}.`,`Symbolism: what does each prop say on its own, and which one could you cut?`,`Originality: name three things your version does that none of your references do.`,`History: find how an earlier period pictured ${(r.theme||'this theme').toLowerCase()}, and borrow one convention.`];
+  if(tags.length>1){const[a,b]=shuffle([...tags]);p.unshift(`Combine: ${a} with ${b}.`)}if(cats.length>1)p.unshift(`Cross-pollinate: borrow structure from your ${cats[0]} references and surface from ${cats[1]}.`);
+  box.replaceChildren(...shuffle(p).slice(0,4).map(t=>h('p',null,t,' ',h('button',{class:'chip',onclick:async e=>{r.variations=(r.variations?r.variations+'\n':'')+t;await put('ideas',r);e.target.textContent='Kept';const y=scrollY;await render();scrollTo(0,y)}},'Keep'))))};make();return h('div',null,box,h('div',{class:'row'},btn('New prompts',make)))}
+
+/* ---------- discover ---------- */
+const DISC={image:'Saved image',fav:'Favorite',forgotten:'Forgotten reference',board:'Board',idea:'Unfinished idea',research:'Research topic',artist:'Artist',tags:'Tag combination'};
+const discOn=new Set(Object.keys(DISC));
+routes.discover=({main,title})=>{title('Discover');const box=h('div');
+ const src={image:()=>live('images'),fav:()=>live('images').filter(i=>i.favorite),forgotten:()=>live('images').filter(i=>now()-(i.viewedAt||i.addedAt)>30*864e5),board:()=>live('boards'),idea:()=>live('ideas').filter(i=>!['Completed','Archived'].includes(i.status)),research:()=>live('research'),artist:()=>live('artists'),tags:()=>all('tags').length>1?[1]:[]};
+ const draw=()=>{const kinds=[...discOn].filter(k=>src[k]().length);if(!kinds.length)return box.replaceChildren(empty('Nothing to surface yet for the types you picked. Forgotten references appear after 30 days unviewed.'));
+  const k=pick(kinds),x=pick(src[k]());let body,ids=[],text=x.title||'';
+  if(['image','fav','forgotten'].includes(k)){ids=[x.id];text=imgTitle(x);body=h('div',{class:'grid',style:'--cols:1'},tile(x))}
+  else if(k==='tags'){const t=all('tags').sort(()=>Math.random()-.5).slice(0,3);text=t.map(t=>t.name).join(' + ');body=h('div',null,h('h1',null,text))}
+  else body=h('p',null,h('a',{href:`#/${{board:'board',idea:'idea',research:'page',artist:'artist'}[k]}/${x.id}`},h('h1',null,x.title)));
+  box.replaceChildren(h('div',{class:'mute'},DISC[k]),body,h('div',{class:'row'},btn('Another',draw,'pri'),btn('Start an idea',()=>create('ideas',{imageIds:ids,notes:'Sparked by: '+text},text||'New concept')),ids.length?btn('Put on a new board',async()=>{const n=await promptText('Board title',text);if(n){const b=await makeBoard(n,cfg.boardType);await placeImages(b,ids);go('board/'+b.id)}}):''))};
+ main.append(h('div',{class:'row'},Object.entries(DISC).map(([k,l])=>h('button',{class:'chip'+(discOn.has(k)?' on':''),onclick:e=>{discOn.has(k)?discOn.delete(k):discOn.add(k);e.target.classList.toggle('on');draw()}},l))),box);draw()};
+/* ---------- global search ---------- */
+const sq={q:'',type:'',category:'',tag:'',fav:false,from:'',to:''};
+routes.search=({main,title})=>{title('Search');const box=h('div');
+ const draw=()=>{const inDate=r=>(!sq.from||r.createdAt>=+new Date(sq.from+'T00:00'))&&(!sq.to||r.createdAt<=+new Date(sq.to+'T23:59:59'));
+  if(!sq.q&&!sq.type&&!sq.category&&!sq.tag&&!sq.fav&&!sq.from&&!sq.to)return box.replaceChildren(empty('Search titles, notes, tags, artists and everything you have written.'));
+  const out=[];if(!sq.type||sq.type==='images'){const l=filterImages({q:sq.q,category:sq.category,tags:sq.tag?[sq.tag]:[],fav:sq.fav,from:sq.from,to:sq.to});if(l.length)out.push(h('h2',null,`Images (${l.length})`),grid(l,i=>tile(i)))}
+  if(!sq.category)for(const[s,p,label]of[['boards','board','Boards'],['research','page','Research'],['artists','artist','Artists'],['ideas','idea','Ideas'],['projects','project','Projects'],['collections','collection','Collections'],['notes','note','Notes']]){if(sq.type&&sq.type!==s)continue;
+   const l=live(s).filter(r=>{const extra=s==='boards'?boardEls(r.id).map(e=>(e.text||'')+' '+(e.caption||'')).join(' '):'';const text=[r.title,r.content,r.description,r.notes,r.biography,r.medium,r.style,extra,...(KINDS[s]?.fields||[]).map(f=>r[f[0]]),...(r.sections||[]).flatMap(x=>[x.title,x.body]),...(r.quotes||[]).flatMap(x=>[x.text,x.by]),...(r.sources||[]).flatMap(x=>[x.title,x.url]),...(r.log||[]).map(x=>x.text),...(r.tagIds||[]).map(tagName)].join(' ');return match(text,sq.q)&&(!sq.tag||r.tagIds?.includes(sq.tag))&&(!sq.fav||r.favorite)&&inDate(r)});
+   if(l.length)out.push(h('h2',null,`${label} (${l.length})`),h('div',{class:'list'},l.slice(0,100).map(r=>h('a',{href:`#/${p}/${r.id}`},r.title||(r.content||'').slice(0,80)||'Untitled'))))}
+  box.replaceChildren(...(out.length?out:[empty('No matches.')]))};
+ const sel=(k,l,vals)=>h('select',{class:'grow',onchange:e=>{sq[k]=e.target.value;draw()}},h('option',{value:''},l),vals.map(([v,t])=>h('option',{value:v,selected:sq[k]===v},t)));
+ const date=(k,l)=>h('label',{class:'grow'},h('span',{class:'mute'},l),h('input',{type:'date',value:sq[k],onchange:e=>{sq[k]=e.target.value;draw()}}));
+ const input=h('input',{type:'search',placeholder:'Search everything',value:sq.q,oninput:debounce(e=>{sq.q=e.target.value;draw()})});
+ main.append(input,h('div',{class:'row'},sel('type','All types',[['images','Images'],['boards','Boards'],['research','Research'],['artists','Artists'],['ideas','Ideas'],['projects','Projects'],['collections','Collections'],['notes','Notes']]),sel('category','Any category',all('categories').map(c=>[c.id,c.name]))),h('div',{class:'row'},sel('tag','Any tag',all('tags').map(t=>[t.id,t.name])),h('button',{class:sq.fav?'on':'','aria-label':'Favorites only',onclick:e=>{sq.fav=!sq.fav;e.target.classList.toggle('on');draw()}},'★')),h('div',{class:'row'},date('from','From'),date('to','To')),box);draw();setTimeout(()=>input.focus(),50)};
+
+/* ---------- archive and trash ---------- */
+const NAMED=[['images','image'],['boards','board'],['research','page'],['artists','artist'],['ideas','idea'],['projects','project'],['collections','collection'],['notes','note']];
+async function destroy(s,r){if(s==='images')return destroyImage(r);if(s==='boards')for(const e of boardEls(r.id))await del('elements',e.id);await del(s,r.id)}
+routes.trash=({main,title})=>{title('Archive and trash');
+ for(const[flag,label]of[['trashed','Trash'],['archived','Archive']]){const rows=NAMED.flatMap(([s,p])=>all(s).filter(r=>flag==='trashed'?r.trashed:r.archived&&!r.trashed).map(r=>[s,p,r]));
+  main.append(h('h2',null,`${label} (${rows.length})`),h('div',{class:'list'},rows.slice(0,200).map(([s,p,r])=>h('div',{class:'item'},s==='images'?thumb(r):'',h('a',{class:'grow',href:`#/${p}/${r.id}`},r.title||(r.content||'').slice(0,40)||'Untitled'),btn('Restore',async()=>{r.trashed=0;r.archived=false;await put(s,r);render()}),flag==='trashed'?btn('Delete',async()=>{if(await ask('Permanently delete this? This cannot be undone.','Delete forever',true)){await destroy(s,r);render()}},'danger'):''))));
+  if(flag==='trashed'&&rows.length)main.append(h('div',{class:'row'},btn('Back up first',()=>exportBackup()),btn('Empty trash',async()=>{if(await ask(`Permanently delete ${rows.length} item(s)? This cannot be undone.`,'Delete forever',true)){for(const[s,,r]of rows)await destroy(s,r);render()}},'danger')))}};
+
+/* ---------- optional AI (off unless enabled and a key is entered) ---------- */
+async function aiCall(content,what){if(!cfg.aiKey){toast('Add your API key in Settings first.');return null}if(!navigator.onLine){toast('You are offline. Everything else still works.');return null}
+ if(!await ask(`${what} will be sent over the internet to Anthropic's API and billed to your key. Continue?`,'Send'))return null;
+ busy('Waiting for suggestions…');try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':cfg.aiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cfg.aiModel,max_tokens:2000,messages:[{role:'user',content}]})});
+  const j=await r.json();if(!r.ok)throw Error(j.error?.message||'Request failed ('+r.status+')');return j.content.filter(c=>c.type==='text').map(c=>c.text).join('\n')}catch(e){toast('AI request failed: '+e.message,null,null,8000);return null}finally{busy()}}
+async function aiImage(img){let data;try{const d=await decode((await dbGet('blobs',img.blobId)).blob),k=Math.min(1,1200/Math.max(img.w,img.h)),c=canvas(img.w*k,img.h*k);c.getContext('2d').drawImage(d.img,0,0,c.width,c.height);d.done();data=c.toDataURL('image/jpeg',.82).split(',')[1]}catch(e){return fail(e)}
+ const out=await aiCall([{type:'image',source:{type:'base64',media_type:'image/jpeg',data}},{type:'text',text:'For a visual artist\'s reference library, reply with only JSON: {"tags":[up to 12 short tags covering subject, objects, medium, style, composition, lighting, mood, period, themes],"description":"concise description, then composition, lighting and possible influences; mark guesses as guesses"}'}],'A resized copy of this image');
+ if(!out)return;let j;try{j=JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1))}catch{return sheet('Unexpected reply',h('p',null,out))}
+ const picked=new Set();const desc=h('textarea',{value:j.description||'',style:'min-height:160px'}),useD=h('input',{type:'checkbox'});
+ sheet('AI suggestions (unverified)',h('p',{class:'mute'},'Tap the tags you want. Nothing changes until you apply.'),h('div',{class:'row'},(j.tags||[]).map(t=>h('button',{class:'chip',onclick:e=>{picked.has(t)?picked.delete(t):picked.add(t);e.target.classList.toggle('on')}},String(t)))),desc,h('label',{class:'row'},useD,'Add this to the description, labelled as AI'),btn('Apply',async()=>{const ids=await tagIdsFor([...picked].join(','));img.tagIds=[...new Set([...img.tagIds,...ids])];if(useD.checked)img.description=[img.description,'[AI suggestion] '+desc.value].filter(Boolean).join('\n\n');await put('images',img);closeSheet();render()},'pri'))}
+async function aiIdea(r){const brief=BRIEF.map(([k,l])=>r[k]?`${l}: ${r[k]}`:'').filter(Boolean).join('\n');const out=await aiCall(`Help an artist develop an original concept titled "${r.title}".\n${brief}\nSuggest alternative directions, extra visual elements, symbolic associations, compositions and research questions. Plain text, concise. Do not copy existing artworks.`,'The text of this idea');
+ if(!out)return;const t=h('textarea',{value:out,style:'min-height:240px'});sheet('AI suggestions (unverified)',t,h('div',{class:'row'},btn('Add to variations',async()=>{r.variations=[r.variations,'[AI suggestion]\n'+t.value].filter(Boolean).join('\n\n');await put('ideas',r);closeSheet();render()},'pri')))}
+
+/* ---------- settings ---------- */
+function manage(store,label){const draw=()=>{sheet(label,h('div',{class:'row'},btn('＋ Add',async()=>{const n=await promptText('Name');if(n&&!all(store).some(x=>x.name.toLowerCase()===n.toLowerCase()))await put(store,{id:uid(),name:n});draw()},'pri')),h('div',{class:'list'},all(store).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>h('div',{class:'item'},h('span',{class:'grow'},x.name),btn('Rename',async()=>{const n=await promptText('Rename',x.name);if(n){x.name=n;await put(store,x)}draw()}),btn('✕',async()=>{if(await ask(`Delete “${x.name}”? Images are kept.`,'Delete',true)){for(const s of['images','boards','research','artists','ideas','projects','notes'])for(const r of all(s)){if(store==='tags'&&r.tagIds?.includes(x.id)){r.tagIds=r.tagIds.filter(t=>t!==x.id);await put(s,r)}if(store==='categories'&&r.categoryId===x.id){r.categoryId='';await put(s,r)}}await del(store,x.id)}draw()},'danger')))))};draw()}
+routes.settings=async({main,title})=>{title('Settings');const save=()=>later('settings',cfg);
+ const est=await navigator.storage?.estimate?.()||{},persisted=await navigator.storage?.persisted?.();const used=all('images').reduce((a,i)=>a+i.bytes,0);
+ const num=(label,key,opts)=>h('label',{class:'f'},h('span',null,label),h('select',{onchange:e=>{cfg[key]=+e.target.value;saveCfg()}},opts.map(([v,l])=>h('option',{value:v,selected:cfg[key]===v},l))));
+ main.append(h('h2',null,'Backup and restore'),h('p',{class:'mute'},`Last full backup: ${cfg.lastBackup?fmt(cfg.lastBackup):'never'}. iOS or you can clear browser storage, so keep backups somewhere else.`),
+  h('div',{class:'row'},btn('Export full backup',()=>exportBackup(),'pri'),btn('Restore or merge',restoreFlow),btn('Export details as JSON',()=>{const o={};for(const s of DATA)o[s]=all(s);deliver(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),'CreativeVault data.json')})),
+  h('h2',null,'Storage'),h('p',null,`${all('images').length} images, ${size(used)} of originals.`),h('p',{class:'mute'},est.quota?`This app uses ${size(est.usage)} of about ${size(est.quota)} available.`:'This browser does not report storage limits.'),
+  est.quota&&est.usage/est.quota>.8?h('p',{style:'color:var(--danger)'},'Storage is running low. Export a backup now.'):'',
+  h('p',{class:'mute'},persisted?'Persistent storage: granted.':'Persistent storage: not granted.'),persisted?'':btn('Request persistent storage',async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'Granted':'Not granted by this browser. Adding to the Home Screen can help.');render()}),
+  h('h2',null,'Appearance'),field('Theme',cfg,'theme',save,'select',[['dark','Dark'],['light','Light']]),field('Accent color',cfg,'accent',save,'color'),
+  num('Grid density (columns on phone)','cols',[[2,'2'],[3,'3'],[4,'4'],[5,'5']]),
+  field('Library layout',cfg,'layout',save,'select',[['grid','Square grid'],['masonry','Masonry']]),field('Default board type',cfg,'boardType',save,'select',[['free','Freeform'],['grid','Grid']]),
+  num('Thumbnail quality (new imports)','thumb',[[360,'Small'],[480,'Standard'],[640,'High']]),
+  field('Default sorting',cfg,'sort',()=>{lib.sort=cfg.sort;save()},'select',[['added','Date added'],['title','Title'],['artist','Artist'],['viewed','Recently viewed'],['custom','Custom order']]),
+  h('h2',null,'Home screen sections'),h('div',{class:'list'},cfg.home.map(([k,on],i)=>h('div',{class:'item'},h('input',{type:'checkbox',checked:on,onchange:e=>{cfg.home[i][1]=e.target.checked;saveCfg()}}),h('span',{class:'grow'},HOME[k]),h('button',{'aria-label':'Move up',onclick:()=>{if(i){[cfg.home[i-1],cfg.home[i]]=[cfg.home[i],cfg.home[i-1]];saveCfg().then(render)}}},'↑')))),
+  h('h2',null,'Organization'),h('div',{class:'row'},btn('Categories',()=>manage('categories','Categories')),btn('Tags',()=>manage('tags','Tags')),btn('Project stages',async()=>{const v=await promptText('Stages, one per line',cfg.stages.join('\n'),true);const l=(v||'').split('\n').map(s=>s.trim()).filter(Boolean);if(l.length){cfg.stages=l;saveCfg()}}),btn('Archive and trash',()=>go('trash'))),
+  h('h2',null,'AI (optional)'),field('Enable AI features',cfg,'ai',save,'check'),field('Anthropic API key (stays on this device, left out of backups)',cfg,'aiKey',save,'password'),field('Model',cfg,'aiModel',save),h('p',{class:'mute'},'Nothing is sent unless you tap an AI button and confirm.'),
+  h('h2',null,'Privacy'),h('p',{class:'mute'},'Your library is stored in this browser on this device. There is no account, tracking or server. The only network requests are loading the app, links you open and AI requests you confirm.'),
+  h('h2',null,'Install on iPhone'),h('p',{class:'mute'},'Open the hosted page in Safari, tap Share, then Add to Home Screen. The installed app keeps its own library, separate from the Safari tab, so install first, then import. Behavior can differ between iOS versions.'),btn('Show introduction',onboard))};
+function onboard(){const s=sheet('Welcome to Creative Vault',h('h3',null,'Library'),h('p',null,'Tap ＋ to save images. No details needed; organize whenever you like.'),h('h3',null,'Boards'),h('p',null,'Arrange references on a free canvas or an ordered grid. An image can sit on many boards and is stored once.'),h('h3',null,'Backups'),h('p',null,'Everything lives on this device only. Export a backup regularly from Settings and keep it elsewhere.'),btn('Start',closeSheet,'pri'));s.onclose2=()=>{cfg.onboarded=true;saveCfg()}}
+
+/* ---------- start ---------- */
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',async e=>{e.preventDefault();const f=[...e.dataTransfer?.files||[]];if(f.length){await importFiles(f);render()}});
+addEventListener('unhandledrejection',e=>fail(e.reason));
+let lastW=innerWidth;addEventListener('resize',debounce(()=>{if(innerWidth!==lastW){lastW=innerWidth;if($('#stage')&&!$('#sheet'))render()}},300));
+(async()=>{try{await openDB();await loadAll();cfg={...structuredClone(DEF),...await dbGet('settings','main')};
+  if(!cfg.seeded){const slug=n=>n.toLowerCase().replace(/\W+/g,'-');for(const n of CATS)await put('categories',{id:'cat-'+slug(n),name:n});for(const n of TAGS)await put('tags',{id:'tag-'+slug(n),name:n});cfg.seeded=true;await saveCfg()}
+  applyCfg();await render();if(!cfg.onboarded)onboard();
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ }catch(e){console.error(e);$('#app').textContent='Creative Vault could not open its storage ('+e.message+'). Private Browsing can block it: open this page in a normal Safari tab. Your data has not been changed.'}})();
+</script></body></html>
